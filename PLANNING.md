@@ -55,7 +55,7 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 
 **HTMX Endpoints (HTML fragments):**
 - [x] GET /htmx/products - Return product table rows
-- [ ] POST /htmx/products - Add product and return updated table
+- [x] POST /htmx/products - Add product and return updated table
 - [x] GET /htmx/products/search?q={query} - Return filtered table rows
 - [x] DELETE /htmx/products/{id} - Delete and return updated table
 
@@ -76,8 +76,8 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] Implement HTMX button to load products (no page reload)
 - [x] Implement HTMX search (live search as you type)
 - [x] Implement HTMX delete with confirmation
-- [ ] Create HTMX form to add new product
-- [x] Test all HTMX interactions (tested endpoints)
+- [x] Create HTMX form to add new product (modal with dialog)
+- [x] Test all HTMX interactions (fully functional)
 
 ## Phase 4: AI-Generated Features
 

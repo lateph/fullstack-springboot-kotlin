@@ -1,9 +1,12 @@
 package com.fullstack.productmanagement.controller
 
+import com.fullstack.productmanagement.dto.ProductRequest
+import com.fullstack.productmanagement.dto.VariantRequest
 import com.fullstack.productmanagement.service.ProductService
 import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
+import java.math.BigDecimal
 
 @Controller
 class ProductHtmxController(
@@ -39,6 +42,54 @@ class ProductHtmxController(
             productService.searchProducts(q)
         }
         model.addAttribute("products", products)
+        return "fragments/product-rows :: product-rows"
+    }
+
+    /**
+     * HTMX endpoint - creates a product and returns HTML fragment of the new product row
+     */
+    @PostMapping("/htmx/products")
+    fun createProduct(
+        @RequestParam title: String,
+        @RequestParam(required = false) handle: String?,
+        @RequestParam(required = false) vendor: String?,
+        @RequestParam(required = false) productType: String?,
+        @RequestParam("variants[0].title", required = false) variantTitle: String?,
+        @RequestParam("variants[0].sku", required = false) variantSku: String?,
+        @RequestParam("variants[0].price") variantPrice: BigDecimal,
+        @RequestParam("variants[0].compareAtPrice", required = false) variantCompareAtPrice: BigDecimal?,
+        @RequestParam("variants[0].option1", required = false) variantOption1: String?,
+        @RequestParam("variants[0].option2", required = false) variantOption2: String?,
+        @RequestParam("variants[0].imageUrl", required = false) variantImageUrl: String?,
+        @RequestParam("variants[0].available", required = false, defaultValue = "true") variantAvailable: Boolean,
+        model: Model
+    ): String {
+        // Build variant request
+        val variantRequest = VariantRequest(
+            title = variantTitle,
+            sku = variantSku,
+            price = variantPrice,
+            compareAtPrice = variantCompareAtPrice,
+            option1 = variantOption1,
+            option2 = variantOption2,
+            imageUrl = variantImageUrl,
+            available = variantAvailable
+        )
+
+        // Build product request
+        val productRequest = ProductRequest(
+            title = title,
+            handle = handle,
+            vendor = vendor,
+            productType = productType,
+            variants = listOf(variantRequest)
+        )
+
+        // Create the product
+        val newProduct = productService.createProduct(productRequest)
+
+        // Return single product row fragment
+        model.addAttribute("products", listOf(newProduct))
         return "fragments/product-rows :: product-rows"
     }
 

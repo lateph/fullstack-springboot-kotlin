@@ -221,6 +221,109 @@
         .htmx-request.htmx-indicator {
             display: inline;
         }
+
+        /* Modal Dialog */
+        dialog {
+            border: none;
+            border-radius: 12px;
+            padding: 0;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            background: #f7fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
     </style>
 </head>
 <body>
@@ -252,7 +355,7 @@
                        hx-swap="innerHTML">
             </div>
 
-            <button class="btn btn-success" onclick="showAddForm()">
+            <button class="btn btn-success" onclick="document.getElementById('addProductModal').showModal()">
                 <i class="fa-solid fa-plus"></i>
                 Add Product
             </button>
@@ -285,10 +388,104 @@
         </div>
     </div>
 
-    <script>
-        function showAddForm() {
-            alert('Add product form - Coming soon with HTMX!');
-        }
-    </script>
+    <!-- Add Product Modal -->
+    <dialog id="addProductModal">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-plus-circle"></i> Add New Product</h2>
+            <button class="close-btn" onclick="document.getElementById('addProductModal').close()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form hx-post="/htmx/products"
+              hx-target="#product-table-body"
+              hx-swap="beforeend"
+              hx-on::after-request="if(event.detail.successful) document.getElementById('addProductModal').close(); this.reset();">
+
+            <div class="modal-body">
+                <h3 style="margin-bottom: 1rem; color: #4a5568;">Product Information</h3>
+
+                <div class="form-group">
+                    <label for="title">Product Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="e.g., Relaxed Mesh T-Shirt">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vendor">Vendor</label>
+                        <input type="text" id="vendor" name="vendor" placeholder="e.g., FAMME">
+                    </div>
+                    <div class="form-group">
+                        <label for="productType">Product Type</label>
+                        <input type="text" id="productType" name="productType" placeholder="e.g., T-Shirt">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="handle">Handle (URL slug)</label>
+                    <input type="text" id="handle" name="handle" placeholder="e.g., relaxed-mesh-tshirt">
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;">
+
+                <h3 style="margin-bottom: 1rem; color: #4a5568;">Variant Details</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="variantTitle">Variant Title</label>
+                        <input type="text" id="variantTitle" name="variants[0].title" placeholder="e.g., Black / M">
+                    </div>
+                    <div class="form-group">
+                        <label for="sku">SKU</label>
+                        <input type="text" id="sku" name="variants[0].sku" placeholder="e.g., TSH-001">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Price (kr) *</label>
+                        <input type="number" id="price" name="variants[0].price" step="0.01" required placeholder="299.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="compareAtPrice">Compare Price (kr)</label>
+                        <input type="number" id="compareAtPrice" name="variants[0].compareAtPrice" step="0.01" placeholder="399.00">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="option1">Color</label>
+                        <input type="text" id="option1" name="variants[0].option1" placeholder="e.g., Black">
+                    </div>
+                    <div class="form-group">
+                        <label for="option2">Size</label>
+                        <input type="text" id="option2" name="variants[0].option2" placeholder="e.g., M">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageUrl">Image URL</label>
+                    <input type="url" id="imageUrl" name="variants[0].imageUrl" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="variants[0].available" value="true" checked style="width: auto; margin-right: 0.5rem;">
+                        Available for sale
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('addProductModal').close()">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-check"></i>
+                    Add Product
+                </button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>
