@@ -1,0 +1,48 @@
+### Get all products
+GET http://localhost:8080/api/products
+Accept: application/json
+
+### Get product by ID
+GET http://localhost:8080/api/products/9618447860060
+Accept: application/json
+
+### Search products
+GET http://localhost:8080/api/products/search?q=jacket
+Accept: application/json
+
+### Create new product
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "title": "Test Product",
+  "handle": "test-product",
+  "vendor": "Test Vendor",
+  "productType": "T-Shirt",
+  "variants": [
+    {
+      "title": "Blue / M",
+      "sku": "TEST-001",
+      "price": 299.00,
+      "compareAtPrice": 399.00,
+      "option1": "Blue",
+      "option2": "M",
+      "imageUrl": "https://example.com/image.jpg",
+      "available": true
+    }
+  ]
+}
+
+### Update product (replace {id} with actual product ID)
+PUT http://localhost:8080/api/products/9618447860060
+Content-Type: application/json
+
+{
+  "title": "Updated Product Title",
+  "handle": "updated-handle",
+  "vendor": "FAMME",
+  "productType": "T-Shirt"
+}
+
+### Delete product (replace {id} with actual product ID - be careful!)
+# DELETE http://localhost:8080/api/products/{id}

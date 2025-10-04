@@ -32,7 +32,7 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
     }
 
     fun findAll(): List<Product> {
-        return jdbcClient.sql("SELECT * FROM products")
+        return jdbcClient.sql("SELECT * FROM products ORDER BY created_at DESC")
             .query { rs, _ ->
                 Product(
                     id = rs.getLong("id"),
@@ -45,6 +45,56 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
                 )
             }
             .list()
+    }
+
+    fun findById(id: Long): Product? {
+        return jdbcClient.sql("SELECT * FROM products WHERE id = :id")
+            .param("id", id)
+            .query { rs, _ ->
+                Product(
+                    id = rs.getLong("id"),
+                    title = rs.getString("title"),
+                    handle = rs.getString("handle"),
+                    vendor = rs.getString("vendor"),
+                    productType = rs.getString("product_type"),
+                    createdAt = rs.getTimestamp("created_at")?.toLocalDateTime(),
+                    updatedAt = rs.getTimestamp("updated_at")?.toLocalDateTime()
+                )
+            }
+            .optional()
+            .orElse(null)
+    }
+
+    fun search(query: String): List<Product> {
+        val searchPattern = "%$query%"
+        return jdbcClient.sql(
+            """
+            SELECT * FROM products
+            WHERE LOWER(title) LIKE LOWER(:query)
+               OR LOWER(vendor) LIKE LOWER(:query)
+               OR LOWER(product_type) LIKE LOWER(:query)
+            ORDER BY created_at DESC
+            """.trimIndent()
+        )
+            .param("query", searchPattern)
+            .query { rs, _ ->
+                Product(
+                    id = rs.getLong("id"),
+                    title = rs.getString("title"),
+                    handle = rs.getString("handle"),
+                    vendor = rs.getString("vendor"),
+                    productType = rs.getString("product_type"),
+                    createdAt = rs.getTimestamp("created_at")?.toLocalDateTime(),
+                    updatedAt = rs.getTimestamp("updated_at")?.toLocalDateTime()
+                )
+            }
+            .list()
+    }
+
+    fun deleteById(id: Long): Int {
+        return jdbcClient.sql("DELETE FROM products WHERE id = :id")
+            .param("id", id)
+            .update()
     }
 
     fun deleteAll() {

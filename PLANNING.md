@@ -44,9 +44,25 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] Verify data saved correctly (30 products, 453 variants)
 
 ### 2.2 API Endpoints
-- [ ] GET endpoint to fetch products from database
-- [ ] POST endpoint to add new product
-- [ ] Verify endpoints with IntelliJ HTTP client
+
+**REST API (JSON):**
+- [x] GET /api/products - List all products with variants
+- [x] GET /api/products/{id} - Get single product with variants
+- [x] POST /api/products - Create new product with variants
+- [x] PUT /api/products/{id} - Update existing product
+- [x] DELETE /api/products/{id} - Delete product
+- [x] GET /api/products/search?q={query} - Search products
+
+**HTMX Endpoints (HTML fragments):**
+- [ ] GET /htmx/products - Return product table rows
+- [ ] POST /htmx/products - Add product and return updated table
+- [ ] GET /htmx/products/search?q={query} - Return filtered table rows
+- [ ] DELETE /htmx/products/{id} - Delete and return updated table
+
+**Testing:**
+- [x] Verify all REST endpoints (tested with curl)
+- [x] Created api-test.http file for IntelliJ HTTP client
+- [ ] Test HTMX endpoints in browser
 
 ## Phase 3: Frontend Development
 
