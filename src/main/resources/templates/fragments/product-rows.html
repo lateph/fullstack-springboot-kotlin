@@ -18,15 +18,15 @@
                      th:alt="${product.title}"
                      class="product-image">
                 <div th:unless="${!product.variants.isEmpty() && product.variants[0].imageUrl != null}"
-                     class="product-image" style="background: var(--wa-color-surface-low); display: flex; align-items: center; justify-content: center;">
-                    <wa-icon name="image" variant="solid" style="color: var(--wa-color-neutral-on-quiet); opacity: 0.5;"></wa-icon>
+                     class="product-image" style="background: var(--wa-color-surface-lowered); display: flex; align-items: center; justify-content: center;">
+                    <wa-icon name="image" variant="solid" style="color: var(--wa-color-text-quiet); opacity: 0.5;"></wa-icon>
                 </div>
             </td>
 
             <!-- Product Info -->
             <td>
                 <strong th:text="${product.title}">Product Title</strong><br>
-                <small style="color: var(--wa-color-neutral-on-quiet);" th:text="${product.handle}">product-handle</small>
+                <small style="color: var(--wa-color-text-quiet);" th:text="${product.handle}">product-handle</small>
             </td>
 
             <!-- Vendor -->
@@ -45,7 +45,13 @@
 
             <!-- Variant Count -->
             <td>
-                <wa-badge variant="neutral" appearance="outlined" th:text="${product.variants.size()} + ' variants'">0 variants</wa-badge>
+                <wa-badge variant="neutral" appearance="outlined"
+                          style="cursor: pointer;"
+                          th:attr="hx-get='/htmx/products/' + ${product.id} + '/variants'"
+                          hx-target="#variantDetailsContent"
+                          hx-swap="innerHTML"
+                          onclick="document.getElementById('viewVariantsModal').open = true"
+                          th:text="${product.variants.size()} + ' variants'">0 variants</wa-badge>
             </td>
 
             <!-- Availability -->
@@ -62,27 +68,19 @@
 
             <!-- Actions -->
             <td>
-                <wa-button variant="success" size="small" style="margin-right: var(--wa-space-xs);"
-                        th:attr="hx-get='/htmx/products/' + ${product.id} + '/variants'"
-                        hx-target="#variantDetailsContent"
-                        hx-swap="innerHTML"
-                        onclick="document.getElementById('viewVariantsModal').open = true">
-                    <wa-icon slot="start" name="eye" variant="solid"></wa-icon>
-                    View (<span th:text="${product.variants.size()}">0</span>)
-                </wa-button>
-                <wa-button variant="brand" size="small" style="margin-right: var(--wa-space-xs);"
-                        th:attr="hx-get='/htmx/products/' + ${product.id} + '/edit'"
-                        hx-target="#editProductForm"
-                        hx-swap="innerHTML"
-                        onclick="document.getElementById('editProductModal').open = true">
-                    <wa-icon slot="start" name="pen" variant="solid"></wa-icon>
-                    Edit
-                </wa-button>
-                <wa-button variant="danger" size="small"
-                        th:attr="onclick='showDeleteConfirmation(' + ${product.id} + ', \'' + ${product.title} + '\', this.closest(\'tr\'))'">
-                    <wa-icon slot="start" name="trash" variant="solid"></wa-icon>
-                    Delete
-                </wa-button>
+                <wa-button-group label="Product Actions">
+                    <wa-button variant="brand" size="small"
+                            th:attr="hx-get='/htmx/products/' + ${product.id} + '/edit'"
+                            hx-target="#editProductForm"
+                            hx-swap="innerHTML"
+                            onclick="document.getElementById('editProductModal').open = true">
+                        <wa-icon name="pen" variant="solid"></wa-icon>
+                    </wa-button>
+                    <wa-button variant="danger" size="small"
+                            th:attr="onclick='showDeleteConfirmation(' + ${product.id} + ', \'' + ${product.title} + '\', this.closest(\'tr\'))'">
+                        <wa-icon name="trash" variant="solid"></wa-icon>
+                    </wa-button>
+                </wa-button-group>
             </td>
         </tr>
     </th:block>

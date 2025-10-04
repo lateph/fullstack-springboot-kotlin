@@ -23,69 +23,69 @@
                 <wa-divider></wa-divider>
 
                 <h3>Variant Details</h3>
-                <p style="color: var(--wa-color-neutral-on-quiet); font-size: var(--wa-font-size-s); margin-bottom: var(--wa-space-m);">
+                <p style="color: var(--wa-color-text-quiet); font-size: var(--wa-font-size-s); margin-bottom: var(--wa-space-m);">
                     <span th:text="${product.variants.size()}">0</span> variant(s) - Edit any variant below
                 </p>
 
                 <div th:if="${!product.variants.isEmpty()}" style="overflow-x: auto;">
-                    <table style="width: 100%; font-size: 0.875rem; border-collapse: collapse;">
+                    <table style="width: 100%; font-size: var(--wa-font-size-s); border-collapse: collapse;">
                         <thead>
-                            <tr style="background: #f7fafc; border-bottom: 2px solid #e2e8f0;">
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">#</th>
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Title</th>
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">SKU</th>
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Price (kr)</th>
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Compare At</th>
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Color</th>
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Size</th>
-                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Available</th>
+                            <tr style="background: var(--wa-color-surface-lowered); border-bottom: 2px solid var(--wa-color-surface-border);">
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">#</th>
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">Title</th>
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">SKU</th>
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">Price (kr)</th>
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">Compare At</th>
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">Color</th>
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">Size</th>
+                                <th style="padding: var(--wa-space-s); text-align: left; font-weight: 600;">Available</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr th:each="variant, iterStat : ${product.variants}" style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 0.5rem;">
+                            <tr th:each="variant, iterStat : ${product.variants}" style="border-bottom: 1px solid var(--wa-color-surface-border);">
+                                <td style="padding: var(--wa-space-s);">
                                     <input type="hidden" th:name="'variants[' + ${iterStat.index} + '].id'" th:value="${variant.id}">
                                     <span th:text="${iterStat.index + 1}">1</span>
                                 </td>
-                                <td style="padding: 0.5rem;">
+                                <td style="padding: var(--wa-space-s);">
                                     <input type="text"
                                            th:name="'variants[' + ${iterStat.index} + '].title'"
                                            th:value="${variant.title}"
-                                           style="width: 100%; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                           style="width: 100%; padding: var(--wa-space-xs); border: 1px solid var(--wa-color-surface-border); border-radius: var(--wa-border-radius-s); font-size: var(--wa-font-size-s);">
                                 </td>
-                                <td style="padding: 0.5rem;">
+                                <td style="padding: var(--wa-space-s);">
                                     <input type="text"
                                            th:name="'variants[' + ${iterStat.index} + '].sku'"
                                            th:value="${variant.sku}"
-                                           style="width: 100%; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                           style="width: 100%; padding: var(--wa-space-xs); border: 1px solid var(--wa-color-surface-border); border-radius: var(--wa-border-radius-s); font-size: var(--wa-font-size-s);">
                                 </td>
-                                <td style="padding: 0.5rem;">
+                                <td style="padding: var(--wa-space-s);">
                                     <input type="number"
                                            th:name="'variants[' + ${iterStat.index} + '].price'"
                                            th:value="${variant.price}"
                                            step="0.01" required
-                                           style="width: 100px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                           style="width: 100px; padding: var(--wa-space-xs); border: 1px solid var(--wa-color-surface-border); border-radius: var(--wa-border-radius-s); font-size: var(--wa-font-size-s);">
                                 </td>
-                                <td style="padding: 0.5rem;">
+                                <td style="padding: var(--wa-space-s);">
                                     <input type="number"
                                            th:name="'variants[' + ${iterStat.index} + '].compareAtPrice'"
                                            th:value="${variant.compareAtPrice}"
                                            step="0.01"
-                                           style="width: 100px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                           style="width: 100px; padding: var(--wa-space-xs); border: 1px solid var(--wa-color-surface-border); border-radius: var(--wa-border-radius-s); font-size: var(--wa-font-size-s);">
                                 </td>
-                                <td style="padding: 0.5rem;">
+                                <td style="padding: var(--wa-space-s);">
                                     <input type="text"
                                            th:name="'variants[' + ${iterStat.index} + '].option1'"
                                            th:value="${variant.option1}"
-                                           style="width: 80px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                           style="width: 80px; padding: var(--wa-space-xs); border: 1px solid var(--wa-color-surface-border); border-radius: var(--wa-border-radius-s); font-size: var(--wa-font-size-s);">
                                 </td>
-                                <td style="padding: 0.5rem;">
+                                <td style="padding: var(--wa-space-s);">
                                     <input type="text"
                                            th:name="'variants[' + ${iterStat.index} + '].option2'"
                                            th:value="${variant.option2}"
-                                           style="width: 60px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                           style="width: 60px; padding: var(--wa-space-xs); border: 1px solid var(--wa-color-surface-border); border-radius: var(--wa-border-radius-s); font-size: var(--wa-font-size-s);">
                                 </td>
-                                <td style="padding: 0.5rem; text-align: center;">
+                                <td style="padding: var(--wa-space-s); text-align: center;">
                                     <input type="hidden" th:name="'variants[' + ${iterStat.index} + '].available'" value="false">
                                     <input type="checkbox"
                                            th:name="'variants[' + ${iterStat.index} + '].available'"

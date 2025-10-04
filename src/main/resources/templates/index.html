@@ -14,15 +14,8 @@
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            background: var(--wa-color-surface-low);
-            line-height: 1.6;
+            background: var(--wa-color-surface-lowered);
         }
 
         .container {
@@ -50,9 +43,9 @@
         }
 
         .actions {
-            background: white;
+            background: var(--wa-color-surface-default);
             padding: var(--wa-space-l);
-            border-radius: var(--wa-panel-border-radius);
+            border-radius: var(--wa-border-radius-m);
             margin-bottom: var(--wa-space-l);
             box-shadow: var(--wa-shadow-s);
             display: flex;
@@ -66,8 +59,8 @@
         }
 
         .card {
-            background: white;
-            border-radius: var(--wa-panel-border-radius);
+            background: var(--wa-color-surface-default);
+            border-radius: var(--wa-border-radius-m);
             box-shadow: var(--wa-shadow-s);
             overflow: hidden;
         }
@@ -78,14 +71,14 @@
         }
 
         thead {
-            background: var(--wa-color-surface-low);
+            background: var(--wa-color-surface-lowered);
         }
 
         th {
             padding: var(--wa-space-m);
             text-align: left;
             font-weight: 600;
-            color: var(--wa-color-neutral-on-quiet);
+            color: var(--wa-color-text-quiet);
             border-bottom: 2px solid var(--wa-color-surface-border);
             font-size: var(--wa-font-size-xs);
             text-transform: uppercase;
@@ -98,7 +91,7 @@
         }
 
         tbody tr:hover {
-            background: var(--wa-color-surface-low);
+            background: var(--wa-color-surface-lowered);
         }
 
         .product-image {
@@ -110,19 +103,19 @@
 
         .price {
             font-weight: 600;
-            color: var(--wa-color-brand-on-normal);
+            color: var(--wa-color-brand-fill-normal);
         }
 
         .loading {
             text-align: center;
             padding: var(--wa-space-xl);
-            color: var(--wa-color-neutral-on-quiet);
+            color: var(--wa-color-text-quiet);
         }
 
         .empty-state {
             text-align: center;
             padding: var(--wa-space-3xl) var(--wa-space-xl);
-            color: var(--wa-color-neutral-on-quiet);
+            color: var(--wa-color-text-quiet);
         }
 
         .empty-state wa-icon {
