@@ -553,6 +553,30 @@
         </div>
     </dialog>
 
+    <!-- View Variants Modal -->
+    <dialog id="viewVariantsModal" style="max-width: 900px; width: 95%;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+            <h2><i class="fa-solid fa-eye"></i> View All Variants</h2>
+            <button class="close-btn" onclick="document.getElementById('viewVariantsModal').close()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="variantDetailsContent" style="max-height: 75vh; overflow-y: auto;">
+            <!-- HTMX will load variant details here -->
+            <div style="padding: 2rem; text-align: center; color: #718096;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem;"></i>
+                <p style="margin-top: 1rem;">Loading variant details...</p>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('viewVariantsModal').close()">
+                Close
+            </button>
+        </div>
+    </dialog>
+
     <script>
         // Delete confirmation handler
         let deleteProductId = null;

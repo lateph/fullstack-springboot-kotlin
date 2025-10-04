@@ -105,6 +105,17 @@ class ProductHtmxController(
     }
 
     /**
+     * HTMX endpoint - loads variant details for viewing
+     */
+    @GetMapping("/htmx/products/{id}/variants")
+    fun getVariantDetails(@PathVariable id: Long, model: Model): String {
+        val product = productService.getProductById(id)
+        val variants = product?.variants ?: emptyList()
+        model.addAttribute("variants", variants)
+        return "fragments/variant-details :: variant-details"
+    }
+
+    /**
      * HTMX endpoint - updates a product and refreshes the table
      */
     @PutMapping("/htmx/products/{id}")
