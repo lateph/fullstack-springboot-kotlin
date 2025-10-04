@@ -103,7 +103,7 @@
 
         .price {
             font-weight: 600;
-            color: var(--wa-color-brand-fill-normal);
+            color: var(--wa-color-text-normal);
         }
 
         .loading {
@@ -145,6 +145,27 @@
         .wa-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+
+        /* Variant Details Modal Styling */
+        #viewVariantsModal {
+            width: 90vw;
+            max-width: 1400px;
+        }
+
+        .variant-card {
+            font-size: var(--wa-font-size-s);
+        }
+
+        .variant-card h3 {
+            font-size: var(--wa-font-size-m);
+        }
+
+        .variant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--wa-space-m);
+            padding: var(--wa-space-m);
         }
     </style>
 </head>

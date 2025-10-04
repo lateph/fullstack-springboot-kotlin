@@ -8,7 +8,7 @@
             <p>No variants found for this product</p>
         </div>
 
-        <div th:unless="${variants.isEmpty()}" class="wa-grid" style="padding: var(--wa-space-l); gap: var(--wa-space-l);">
+        <div th:unless="${variants.isEmpty()}" class="variant-grid">
             <wa-card th:each="variant, iterStat : ${variants}" class="variant-card">
                 <!-- Variant Image -->
                 <div style="position: relative; width: 100%; padding-top: 100%; background: var(--wa-color-surface-lowered); overflow: hidden;">
@@ -18,66 +18,66 @@
                          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
                     <div th:unless="${variant.imageUrl != null}"
                          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
-                        <wa-icon name="image" variant="solid" style="font-size: 3rem; color: var(--wa-color-text-quiet); opacity: 0.3;"></wa-icon>
+                        <wa-icon name="image" variant="solid" style="font-size: 2rem; color: var(--wa-color-text-quiet); opacity: 0.3;"></wa-icon>
                     </div>
 
                     <!-- Variant number badge -->
-                    <wa-badge style="position: absolute; top: var(--wa-space-s); left: var(--wa-space-s);" variant="neutral" pill>
+                    <wa-badge style="position: absolute; top: var(--wa-space-2xs); left: var(--wa-space-2xs); font-size: var(--wa-font-size-xs);" variant="neutral" pill>
                         #<span th:text="${iterStat.index + 1}">1</span>
                     </wa-badge>
 
                     <!-- Availability badge -->
                     <wa-badge th:if="${variant.available}"
-                         style="position: absolute; top: var(--wa-space-s); right: var(--wa-space-s);"
+                         style="position: absolute; top: var(--wa-space-2xs); right: var(--wa-space-2xs); font-size: var(--wa-font-size-2xs);"
                          variant="success" pill appearance="filled">
-                        <wa-icon name="check" variant="solid"></wa-icon> In Stock
+                        <wa-icon name="check" variant="solid"></wa-icon>
                     </wa-badge>
                     <wa-badge th:unless="${variant.available}"
-                         style="position: absolute; top: var(--wa-space-s); right: var(--wa-space-s);"
+                         style="position: absolute; top: var(--wa-space-2xs); right: var(--wa-space-2xs); font-size: var(--wa-font-size-2xs);"
                          variant="danger" pill appearance="filled">
-                        <wa-icon name="xmark" variant="solid"></wa-icon> Out of Stock
+                        <wa-icon name="xmark" variant="solid"></wa-icon>
                     </wa-badge>
                 </div>
 
                 <!-- Variant Details -->
-                <div style="padding: var(--wa-space-l);">
+                <div style="padding: var(--wa-space-s);">
                     <!-- Title -->
-                    <h3 style="margin: 0 0 var(--wa-space-s) 0;" th:text="${variant.title}">
+                    <h3 style="margin: 0 0 var(--wa-space-2xs) 0; font-size: var(--wa-font-size-m);" th:text="${variant.title}">
                         Variant Title
                     </h3>
 
                     <!-- Price -->
-                    <div style="margin-bottom: var(--wa-space-m);">
-                        <div style="display: flex; align-items: baseline; gap: var(--wa-space-xs);">
-                            <span style="font-size: var(--wa-font-size-xl); font-weight: 700;">
+                    <div style="margin-bottom: var(--wa-space-xs);">
+                        <div style="display: flex; align-items: baseline; gap: var(--wa-space-2xs);">
+                            <span style="font-size: var(--wa-font-size-l); font-weight: 700; color: var(--wa-color-text-normal);">
                                 <span th:text="${#numbers.formatDecimal(variant.price, 1, 2)}">0.00</span> kr
                             </span>
                             <span th:if="${variant.compareAtPrice != null && variant.compareAtPrice > variant.price}"
-                                  style="font-size: var(--wa-font-size-m); color: var(--wa-color-text-quiet); text-decoration: line-through;">
+                                  style="font-size: var(--wa-font-size-s); color: var(--wa-color-text-quiet); text-decoration: line-through;">
                                 <span th:text="${#numbers.formatDecimal(variant.compareAtPrice, 1, 2)}">0.00</span> kr
                             </span>
                         </div>
                         <div th:if="${variant.compareAtPrice != null && variant.compareAtPrice > variant.price}"
-                             style="margin-top: var(--wa-space-2xs);">
-                            <wa-badge variant="danger" appearance="filled" style="font-size: var(--wa-font-size-xs);">SALE</wa-badge>
+                             style="margin-top: var(--wa-space-3xs);">
+                            <wa-badge variant="danger" appearance="filled" style="font-size: var(--wa-font-size-2xs);">SALE</wa-badge>
                         </div>
                     </div>
 
                     <!-- Options -->
-                    <div class="wa-cluster" style="margin-bottom: var(--wa-space-m);">
-                        <wa-badge th:if="${variant.option1 != null}" variant="neutral" appearance="outlined">
-                            <wa-icon name="palette" variant="solid"></wa-icon> <span th:text="${variant.option1}">Color</span>
+                    <div class="wa-cluster" style="margin-bottom: var(--wa-space-xs); gap: var(--wa-space-2xs);">
+                        <wa-badge th:if="${variant.option1 != null}" variant="neutral" appearance="outlined" style="font-size: var(--wa-font-size-xs); padding: var(--wa-space-3xs) var(--wa-space-2xs);">
+                            <span th:text="${variant.option1}">Color</span>
                         </wa-badge>
-                        <wa-badge th:if="${variant.option2 != null}" variant="neutral" appearance="outlined">
-                            <wa-icon name="ruler" variant="solid"></wa-icon> <span th:text="${variant.option2}">Size</span>
+                        <wa-badge th:if="${variant.option2 != null}" variant="neutral" appearance="outlined" style="font-size: var(--wa-font-size-xs); padding: var(--wa-space-3xs) var(--wa-space-2xs);">
+                            <span th:text="${variant.option2}">Size</span>
                         </wa-badge>
                     </div>
 
                     <!-- SKU -->
-                    <div style="padding-top: var(--wa-space-m); border-top: 1px solid var(--wa-color-surface-border);">
-                        <div style="display: flex; justify-content: space-between; font-size: var(--wa-font-size-s);">
+                    <div style="padding-top: var(--wa-space-xs); border-top: 1px solid var(--wa-color-surface-border);">
+                        <div style="display: flex; justify-content: space-between; font-size: var(--wa-font-size-xs);">
                             <span style="color: var(--wa-color-text-quiet); font-weight: 500;">SKU:</span>
-                            <span style="font-family: 'Courier New', monospace; font-weight: 600;" th:text="${variant.sku != null ? variant.sku : 'N/A'}">SKU-123</span>
+                            <span style="font-family: 'Courier New', monospace; font-weight: 600; font-size: var(--wa-font-size-2xs);" th:text="${variant.sku != null ? variant.sku : 'N/A'}">SKU-123</span>
                         </div>
                     </div>
                 </div>

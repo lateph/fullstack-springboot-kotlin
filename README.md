@@ -2,12 +2,14 @@
 
 A modern fullstack web application for managing products and variants, built with Spring Boot, Kotlin, and HTMX.
 
+![Application Screenshot](ss.png)
+
 ## Tech Stack
 
 - **Backend:** Spring Boot 3.4.0, Kotlin
 - **Database:** PostgreSQL 16 with Flyway migrations
 - **Frontend:** HTMX 1.9.10, Thymeleaf templates
-- **Styling:** Custom CSS with Font Awesome icons
+- **Styling:** Web Awesome Design System (v3.0.0-beta.6)
 - **Build Tool:** Gradle (Kotlin DSL)
 
 ## Features
@@ -16,7 +18,9 @@ A modern fullstack web application for managing products and variants, built wit
 - **Product Management:** Create, read, update, and delete products with variants
 - **Multi-Variant Support:** Each product can have multiple variants (color, size, etc.)
 - **Live Search:** Real-time product search with debouncing
-- **View Variants:** Beautiful image gallery modal showing all product variants
+- **View Variants:** Beautiful card-based grid modal showing all product variants with images
+- **Bulk Edit:** Edit all product variants simultaneously in a single table view
+- **Web Awesome UI:** Modern, accessible component library with semantic design tokens
 - **Server-Side Rendering:** No JavaScript framework required, pure HTMX for dynamic updates
 
 ## Prerequisites
@@ -123,7 +127,7 @@ Type in the search box to filter products instantly. Uses HTMX with 500ms deboun
 Click "Edit" on any product to update all variants at once in a scrollable table. Changes are tracked by variant ID.
 
 ### View All Variants
-Click "View (N)" to see all product variants in a beautiful card-based modal with images, pricing, and availability status.
+Click the variant count badge to see all product variants in a large, responsive grid modal with images, pricing, and availability status.
 
 ### Delete Confirmation
 Custom modal dialog confirms deletion before removing products. Cascading delete removes associated variants automatically.
