@@ -1,0 +1,157 @@
+# Fullstack Developer Test - Planning Document
+
+## Project Overview
+Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product management.
+
+**Tech Stack:**
+- Spring Boot & Kotlin
+- Postgres
+- Flyway migrations
+- HTMX & Thymeleaf (SSR)
+- Web Awesome components
+- JdbcClient for DB access
+- Gradle (Kotlin DSL)
+
+## Phase 1: Project Setup
+
+### 1.1 Initial Setup
+- [x] Create Spring Boot project with latest dependencies
+- [x] Configure Gradle (build.gradle.kts) with Kotlin DSL
+- [x] Set up Postgres database connection
+- [ ] Verify running on latest JVM (show in project settings)
+- [x] Initialize Git repository
+
+### 1.2 Database Setup
+- [ ] Design database schema (products table - consider JSONB or multiple tables for variants)
+- [ ] Create Flyway migration for initial table setup
+- [ ] Select 3-5 key fields to store from API response
+
+### 1.3 Development Tools Setup
+- [ ] Configure IntelliJ Ultimate (EAP if needed)
+- [ ] Set up built-in DB client for Postgres
+- [ ] Configure HTTP client for API testing
+- [ ] Verify all tools are latest versions
+
+## Phase 2: Backend Development
+
+### 2.1 Scheduled Job
+- [ ] Create @Scheduled job to fetch products from https://famme.no/products.json
+- [ ] Set initialDelay=0 for immediate execution at startup
+- [ ] Limit to 50 products
+- [ ] Handle product variants (JSONB or FK relationships)
+- [ ] Save selected fields to database
+
+### 2.2 API Endpoints
+- [ ] GET endpoint to fetch products from database
+- [ ] POST endpoint to add new product
+- [ ] Verify endpoints with IntelliJ HTTP client
+
+## Phase 3: Frontend Development
+
+### 3.1 Main Page Layout
+- [ ] Create Thymeleaf template with header
+- [ ] Add "Load Products" button (Web Awesome component)
+- [ ] Create product table structure
+- [ ] Style table with Web Awesome design tokens
+
+### 3.2 HTMX Integration
+- [ ] Implement HTMX button to load products (no page reload)
+- [ ] Create HTMX form to add new product
+- [ ] Update table dynamically after product addition
+- [ ] Test all HTMX interactions
+
+## Phase 4: AI-Generated Features
+
+### 4.1 Search Feature
+- [ ] Create new page with search box
+- [ ] Implement active search (updates as you type)
+- [ ] Use HTMX for dynamic table updates
+- [ ] Review AI-generated code
+- [ ] Manual improvements if needed
+
+### 4.2 Update Product Feature
+- [ ] Add "Edit" link on main product page
+- [ ] Create update product page
+- [ ] Implement update endpoint
+- [ ] Review AI-generated code
+- [ ] Manual improvements if needed
+
+### 4.3 Delete Product Feature
+- [ ] Add delete button to product rows
+- [ ] Implement `<dialog>` for delete confirmation
+- [ ] Create delete endpoint
+- [ ] Review AI-generated code
+- [ ] Manual improvements if needed
+
+### 4.4 Custom Feature (Choose One)
+- [ ] Decide on feature (ideas: bulk operations, export to CSV, product categories, etc.)
+- [ ] Generate with AI
+- [ ] Review and improve code
+- [ ] Document choice and implementation
+
+## Phase 5: Testing & Documentation
+
+### 5.1 Testing
+- [ ] Test all endpoints via IntelliJ HTTP client
+- [ ] Verify scheduled job execution
+- [ ] Test all HTMX interactions
+- [ ] Verify Web Awesome components rendering
+- [ ] Database validation via IntelliJ DB client
+
+### 5.2 Git & Version Control
+- [ ] Commit initial setup
+- [ ] Commit each major feature separately
+- [ ] Track AI-generated changes via git diff
+- [ ] Push to public GitHub repository
+
+### 5.3 Loom Recording
+- [ ] Record code walkthrough
+- [ ] Demonstrate working web app
+- [ ] Show scheduled job execution
+- [ ] Explain database schema decisions
+- [ ] Demo all HTMX features
+- [ ] Show IntelliJ tools usage (DB client, HTTP client, Git)
+- [ ] Show project settings (latest JVM)
+- [ ] Explain AI collaboration approach
+
+## Key Considerations
+
+### Database Design
+- **Option 1:** Single table with JSONB for variants
+- **Option 2:** Multiple tables (products + variants) with foreign keys
+- Decision: _[Choose based on query patterns]_
+
+### Fields to Store (3-5 fields)
+1. Product ID
+2. Title
+3. Price
+4. _[Add 1-2 more]_
+
+### Web Awesome Components to Use
+- Buttons (wa-button)
+- Dialog (wa-dialog)
+- Input fields (wa-input)
+- Table styling with design tokens
+
+### AI Tool Choice
+- [ ] Claude Code (recommended for IDE integration)
+- [ ] JetBrains Junie
+- [ ] OpenAI Codex
+- [ ] Other (specify)
+
+## Deliverables Checklist
+
+- [ ] Working Spring Boot application
+- [ ] Public GitHub repository
+- [ ] All features implemented and tested
+- [ ] Loom recording with code explanation
+- [ ] Clean git history showing AI contributions
+- [ ] Proper use of Web Awesome components
+- [ ] HTMX for all dynamic updates
+- [ ] Latest tooling versions demonstrated
+
+## Notes
+- Focus on code quality over quantity
+- Show mastery of IntelliJ tools during Loom
+- Explain AI collaboration process clearly
+- Highlight manual improvements over AI code
