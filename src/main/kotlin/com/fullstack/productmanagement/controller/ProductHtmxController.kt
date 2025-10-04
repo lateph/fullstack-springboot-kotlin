@@ -6,6 +6,7 @@ import com.fullstack.productmanagement.service.ProductService
 import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
+import jakarta.servlet.http.HttpServletRequest
 import java.math.BigDecimal
 
 @Controller
@@ -110,30 +111,15 @@ class ProductHtmxController(
     @ResponseBody
     fun updateProduct(
         @PathVariable id: Long,
-        @RequestParam title: String,
-        @RequestParam(required = false) handle: String?,
-        @RequestParam(required = false) vendor: String?,
-        @RequestParam(required = false) productType: String?,
-        @RequestParam("variants[0].title", required = false) variantTitle: String?,
-        @RequestParam("variants[0].sku", required = false) variantSku: String?,
-        @RequestParam("variants[0].price") variantPrice: BigDecimal,
-        @RequestParam("variants[0].compareAtPrice", required = false) variantCompareAtPrice: BigDecimal?,
-        @RequestParam("variants[0].option1", required = false) variantOption1: String?,
-        @RequestParam("variants[0].option2", required = false) variantOption2: String?,
-        @RequestParam("variants[0].imageUrl", required = false) variantImageUrl: String?,
-        @RequestParam("variants[0].available", defaultValue = "false") variantAvailable: Boolean
+        request: HttpServletRequest
     ): String {
-        // Build variant request
-        val variantRequest = VariantRequest(
-            title = variantTitle,
-            sku = variantSku,
-            price = variantPrice,
-            compareAtPrice = variantCompareAtPrice,
-            option1 = variantOption1,
-            option2 = variantOption2,
-            imageUrl = variantImageUrl,
-            available = variantAvailable
-        )
+        val title = request.getParameter("title")
+        val handle = request.getParameter("handle")
+        val vendor = request.getParameter("vendor")
+        val productType = request.getParameter("productType")
+
+        // Parse all variants from request parameters
+        val variants = parseVariantsFromRequest(request)
 
         // Build product request
         val productRequest = ProductRequest(
@@ -141,7 +127,7 @@ class ProductHtmxController(
             handle = handle,
             vendor = vendor,
             productType = productType,
-            variants = listOf(variantRequest)
+            variants = variants
         )
 
         // Update the product
@@ -149,6 +135,41 @@ class ProductHtmxController(
 
         // Return empty string - will trigger table refresh via HTMX event
         return ""
+    }
+
+    /**
+     * Helper function to parse all variants from request parameters
+     */
+    private fun parseVariantsFromRequest(request: HttpServletRequest): List<VariantRequest> {
+        val parameterMap = request.parameterMap
+
+        // Find all variant indices
+        val variantIndices = parameterMap.keys
+            .mapNotNull { key ->
+                val match = Regex("variants\\[(\\d+)]").find(key)
+                match?.groupValues?.get(1)?.toIntOrNull()
+            }
+            .distinct()
+            .sorted()
+
+        return variantIndices.mapNotNull { index ->
+            val priceStr = request.getParameter("variants[$index].price")
+            if (priceStr.isNullOrBlank()) {
+                null // Skip variants without price
+            } else {
+                VariantRequest(
+                    id = request.getParameter("variants[$index].id")?.toLongOrNull(),
+                    title = request.getParameter("variants[$index].title"),
+                    sku = request.getParameter("variants[$index].sku"),
+                    price = priceStr.toBigDecimalOrNull() ?: BigDecimal.ZERO,
+                    compareAtPrice = request.getParameter("variants[$index].compareAtPrice")?.toBigDecimalOrNull(),
+                    option1 = request.getParameter("variants[$index].option1"),
+                    option2 = request.getParameter("variants[$index].option2"),
+                    imageUrl = request.getParameter("variants[$index].imageUrl"),
+                    available = request.getParameter("variants[$index].available") == "true"
+                )
+            }
+        }
     }
 
     /**

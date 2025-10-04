@@ -84,32 +84,47 @@ class ProductService(
 
         productRepository.save(updatedProduct)
 
-        // Update the first variant if provided
-        val variants = variantRepository.findByProductId(id)
-        if (request.variants.isNotEmpty() && variants.isNotEmpty()) {
-            val variantReq = request.variants[0]
-            val existingVariant = variants[0]
+        // Get existing variants
+        val existingVariants = variantRepository.findByProductId(id)
+        val existingVariantsMap = existingVariants.associateBy { it.id }
 
-            val updatedVariant = Variant(
-                id = existingVariant.id,
-                productId = id,
-                title = variantReq.title,
-                sku = variantReq.sku,
-                price = variantReq.price,
-                compareAtPrice = variantReq.compareAtPrice,
-                option1 = variantReq.option1,
-                option2 = variantReq.option2,
-                imageUrl = variantReq.imageUrl,
-                available = variantReq.available,
-                createdAt = existingVariant.createdAt
-            )
+        // Update all variants from request
+        val updatedVariants = request.variants.mapNotNull { variantReq ->
+            // Match by ID if provided
+            val variantId = variantReq.id
+            val existingVariant = if (variantId != null) {
+                existingVariantsMap[variantId]
+            } else {
+                null
+            }
 
-            variantRepository.save(updatedVariant)
-
-            return ProductResponse.from(updatedProduct, listOf(updatedVariant) + variants.drop(1))
+            if (existingVariant != null) {
+                // Update existing variant
+                val updatedVariant = Variant(
+                    id = existingVariant.id,
+                    productId = id,
+                    title = variantReq.title,
+                    sku = variantReq.sku,
+                    price = variantReq.price,
+                    compareAtPrice = variantReq.compareAtPrice,
+                    option1 = variantReq.option1,
+                    option2 = variantReq.option2,
+                    imageUrl = variantReq.imageUrl ?: existingVariant.imageUrl, // Keep existing image if not provided
+                    available = variantReq.available,
+                    createdAt = existingVariant.createdAt
+                )
+                variantRepository.save(updatedVariant)
+                updatedVariant
+            } else {
+                null
+            }
         }
 
-        return ProductResponse.from(updatedProduct, variants)
+        // Get all current variants (some may not have been updated)
+        val finalVariants = variantRepository.findByProductId(id)
+
+        // Return product with all variants
+        return ProductResponse.from(updatedProduct, finalVariants)
     }
 
     @Transactional

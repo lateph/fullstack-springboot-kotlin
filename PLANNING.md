@@ -78,7 +78,7 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] Implement HTMX delete with confirmation
 - [x] Create HTMX form to add new product (modal with dialog)
 - [x] Test all HTMX interactions (fully functional)
-- [ ] **Future Improvement:** Add/Edit forms currently only handle first variant
+- [x] **Completed:** Edit form now supports updating all variants
 
 ## Phase 4: AI-Generated Features
 
@@ -97,7 +97,10 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] Implement update endpoint
 - [x] Fixed checkbox issue (available field)
 - [x] Fixed variant update logic (was only updating product fields)
-- [ ] **Future Improvement:** Support updating all variants, not just first one
+- [x] **Completed:** Implemented multi-variant editing with table layout
+- [x] **Manual Improvement:** Edit form shows all variants in scrollable table
+- [x] **Manual Improvement:** Each variant editable inline with preserved images
+- [x] **Manual Improvement:** Backend matches variants by ID for reliable updates
 
 ### 4.3 Delete Product Feature
 - [x] Add delete button to product rows
@@ -201,20 +204,21 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 ### Variant Management Limitation
 **Current State:**
 - Add Product form only creates one variant per product
-- Edit Product form only updates the first variant
+- ~~Edit Product form only updates the first variant~~ **FIXED**: Now updates all variants
 - Products fetched from API have multiple variants (up to 15+ per product)
+- Edit form displays all variants in a scrollable table
 
-**Impact:**
-- Works fine for simple products with single variant
-- Not suitable for products with multiple color/size combinations
-- Could cause data loss when editing multi-variant products
+**Completed Improvements:**
+- ✅ Edit form shows all variants in table format
+- ✅ All variants editable with single submit
+- ✅ Variants matched by ID for reliable updates
+- ✅ Image URLs preserved during updates
 
-**Future Enhancement:**
-- [ ] Add dynamic variant management in forms
-- [ ] Support adding/removing multiple variants
-- [ ] Update all variants, not just the first one
-- [ ] Add variant-specific edit/delete actions
-- [ ] Consider using JavaScript for better UX (dynamic form rows)
+**Remaining Future Enhancements:**
+- [ ] Add Product form: Support creating multiple variants at once
+- [ ] Add dynamic variant add/remove functionality
+- [ ] Add variant-specific delete actions
+- [ ] Consider using JavaScript for richer UX (drag-to-reorder, etc.)
 
 ## Notes
 - Focus on code quality over quantity

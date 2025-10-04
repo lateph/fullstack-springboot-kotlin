@@ -6,7 +6,7 @@
         <form th:attr="hx-put='/htmx/products/' + ${product.id}"
               hx-on::after-request="if(event.detail.successful) { document.getElementById('editProductModal').close(); htmx.trigger('body', 'refresh'); }">
 
-            <div class="modal-body">
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
                 <h3 style="margin-bottom: 1rem; color: #4a5568;">Product Information</h3>
 
                 <input type="hidden" name="productId" th:value="${product.id}">
@@ -34,60 +34,85 @@
 
                 <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;">
 
-                <h3 style="margin-bottom: 1rem; color: #4a5568;">First Variant Details</h3>
-                <p style="color: #718096; font-size: 0.875rem; margin-bottom: 1rem;">Note: This updates only the first variant</p>
+                <h3 style="margin-bottom: 0.5rem; color: #4a5568;">Variant Details</h3>
+                <p style="color: #718096; font-size: 0.875rem; margin-bottom: 1rem;">
+                    <span th:text="${product.variants.size()}">0</span> variant(s) - Edit any variant below
+                </p>
 
-                <th:block th:if="${!product.variants.isEmpty()}">
-                    <input type="hidden" name="variants[0].id" th:value="${product.variants[0].id}">
+                <div th:if="${!product.variants.isEmpty()}" style="overflow-x: auto;">
+                    <table style="width: 100%; font-size: 0.875rem; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f7fafc; border-bottom: 2px solid #e2e8f0;">
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">#</th>
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Title</th>
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">SKU</th>
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Price (kr)</th>
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Compare At</th>
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Color</th>
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Size</th>
+                                <th style="padding: 0.5rem; text-align: left; font-weight: 600;">Available</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="variant, iterStat : ${product.variants}" style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 0.5rem;">
+                                    <input type="hidden" th:name="'variants[' + ${iterStat.index} + '].id'" th:value="${variant.id}">
+                                    <span th:text="${iterStat.index + 1}">1</span>
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <input type="text"
+                                           th:name="'variants[' + ${iterStat.index} + '].title'"
+                                           th:value="${variant.title}"
+                                           style="width: 100%; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <input type="text"
+                                           th:name="'variants[' + ${iterStat.index} + '].sku'"
+                                           th:value="${variant.sku}"
+                                           style="width: 100%; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <input type="number"
+                                           th:name="'variants[' + ${iterStat.index} + '].price'"
+                                           th:value="${variant.price}"
+                                           step="0.01" required
+                                           style="width: 100px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <input type="number"
+                                           th:name="'variants[' + ${iterStat.index} + '].compareAtPrice'"
+                                           th:value="${variant.compareAtPrice}"
+                                           step="0.01"
+                                           style="width: 100px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <input type="text"
+                                           th:name="'variants[' + ${iterStat.index} + '].option1'"
+                                           th:value="${variant.option1}"
+                                           style="width: 80px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <input type="text"
+                                           th:name="'variants[' + ${iterStat.index} + '].option2'"
+                                           th:value="${variant.option2}"
+                                           style="width: 60px; padding: 0.4rem; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.875rem;">
+                                </td>
+                                <td style="padding: 0.5rem; text-align: center;">
+                                    <input type="hidden" th:name="'variants[' + ${iterStat.index} + '].available'" value="false">
+                                    <input type="checkbox"
+                                           th:name="'variants[' + ${iterStat.index} + '].available'"
+                                           value="true"
+                                           th:checked="${variant.available}"
+                                           style="width: auto;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="editVariantTitle">Variant Title</label>
-                            <input type="text" id="editVariantTitle" name="variants[0].title" th:value="${product.variants[0].title}">
-                        </div>
-                        <div class="form-group">
-                            <label for="editSku">SKU</label>
-                            <input type="text" id="editSku" name="variants[0].sku" th:value="${product.variants[0].sku}">
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="editPrice">Price (kr) *</label>
-                            <input type="number" id="editPrice" name="variants[0].price" step="0.01" required th:value="${product.variants[0].price}">
-                        </div>
-                        <div class="form-group">
-                            <label for="editCompareAtPrice">Compare Price (kr)</label>
-                            <input type="number" id="editCompareAtPrice" name="variants[0].compareAtPrice" step="0.01" th:value="${product.variants[0].compareAtPrice}">
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="editOption1">Color</label>
-                            <input type="text" id="editOption1" name="variants[0].option1" th:value="${product.variants[0].option1}">
-                        </div>
-                        <div class="form-group">
-                            <label for="editOption2">Size</label>
-                            <input type="text" id="editOption2" name="variants[0].option2" th:value="${product.variants[0].option2}">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="editImageUrl">Image URL</label>
-                        <input type="url" id="editImageUrl" name="variants[0].imageUrl" th:value="${product.variants[0].imageUrl}">
-                    </div>
-
-                    <div class="form-group">
-                        <label>
-                            <input type="hidden" name="variants[0].available" value="false">
-                            <input type="checkbox" name="variants[0].available" value="true"
-                                   th:checked="${product.variants[0].available}"
-                                   style="width: auto; margin-right: 0.5rem;">
-                            Available for sale
-                        </label>
-                    </div>
-                </th:block>
+                    <p style="margin-top: 1rem; color: #718096; font-size: 0.75rem;">
+                        <i class="fa-solid fa-info-circle"></i> Image URLs are not editable in bulk mode. All variants will keep their current images.
+                    </p>
+                </div>
             </div>
 
             <div class="modal-footer">
@@ -96,7 +121,7 @@
                 </button>
                 <button type="submit" class="btn btn-primary">
                     <i class="fa-solid fa-check"></i>
-                    Update Product
+                    Update Product & All Variants
                 </button>
             </div>
         </form>

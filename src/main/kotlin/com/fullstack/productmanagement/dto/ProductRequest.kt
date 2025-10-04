@@ -11,6 +11,7 @@ data class ProductRequest(
 )
 
 data class VariantRequest(
+    val id: Long? = null, // Include ID for updates
     val title: String? = null,
     val sku: String? = null,
     val price: BigDecimal,
