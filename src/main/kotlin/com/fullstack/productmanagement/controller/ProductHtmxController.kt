@@ -94,6 +94,64 @@ class ProductHtmxController(
     }
 
     /**
+     * HTMX endpoint - loads edit form with product data
+     */
+    @GetMapping("/htmx/products/{id}/edit")
+    fun getEditForm(@PathVariable id: Long, model: Model): String {
+        val product = productService.getProductById(id)
+        model.addAttribute("product", product)
+        return "fragments/edit-product-form :: edit-form"
+    }
+
+    /**
+     * HTMX endpoint - updates a product and refreshes the table
+     */
+    @PutMapping("/htmx/products/{id}")
+    @ResponseBody
+    fun updateProduct(
+        @PathVariable id: Long,
+        @RequestParam title: String,
+        @RequestParam(required = false) handle: String?,
+        @RequestParam(required = false) vendor: String?,
+        @RequestParam(required = false) productType: String?,
+        @RequestParam("variants[0].title", required = false) variantTitle: String?,
+        @RequestParam("variants[0].sku", required = false) variantSku: String?,
+        @RequestParam("variants[0].price") variantPrice: BigDecimal,
+        @RequestParam("variants[0].compareAtPrice", required = false) variantCompareAtPrice: BigDecimal?,
+        @RequestParam("variants[0].option1", required = false) variantOption1: String?,
+        @RequestParam("variants[0].option2", required = false) variantOption2: String?,
+        @RequestParam("variants[0].imageUrl", required = false) variantImageUrl: String?,
+        @RequestParam("variants[0].available", required = false, defaultValue = "true") variantAvailable: Boolean
+    ): String {
+        // Build variant request
+        val variantRequest = VariantRequest(
+            title = variantTitle,
+            sku = variantSku,
+            price = variantPrice,
+            compareAtPrice = variantCompareAtPrice,
+            option1 = variantOption1,
+            option2 = variantOption2,
+            imageUrl = variantImageUrl,
+            available = variantAvailable
+        )
+
+        // Build product request
+        val productRequest = ProductRequest(
+            title = title,
+            handle = handle,
+            vendor = vendor,
+            productType = productType,
+            variants = listOf(variantRequest)
+        )
+
+        // Update the product
+        productService.updateProduct(id, productRequest)
+
+        // Return empty string - will trigger table refresh via HTMX event
+        return ""
+    }
+
+    /**
      * HTMX endpoint - deletes product and returns empty response (HTMX will remove the row)
      */
     @DeleteMapping("/htmx/products/{id}")

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- Edit product form fragment -->
+    <th:block th:fragment="edit-form">
+        <form th:attr="hx-put='/htmx/products/' + ${product.id}"
+              hx-on::after-request="if(event.detail.successful) { document.getElementById('editProductModal').close(); htmx.trigger('body', 'refresh'); }">
+
+            <div class="modal-body">
+                <h3 style="margin-bottom: 1rem; color: #4a5568;">Product Information</h3>
+
+                <input type="hidden" name="productId" th:value="${product.id}">
+
+                <div class="form-group">
+                    <label for="editTitle">Product Title *</label>
+                    <input type="text" id="editTitle" name="title" required th:value="${product.title}">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editVendor">Vendor</label>
+                        <input type="text" id="editVendor" name="vendor" th:value="${product.vendor}">
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductType">Product Type</label>
+                        <input type="text" id="editProductType" name="productType" th:value="${product.productType}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editHandle">Handle (URL slug)</label>
+                    <input type="text" id="editHandle" name="handle" th:value="${product.handle}">
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;">
+
+                <h3 style="margin-bottom: 1rem; color: #4a5568;">First Variant Details</h3>
+                <p style="color: #718096; font-size: 0.875rem; margin-bottom: 1rem;">Note: This updates only the first variant</p>
+
+                <th:block th:if="${!product.variants.isEmpty()}">
+                    <input type="hidden" name="variants[0].id" th:value="${product.variants[0].id}">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editVariantTitle">Variant Title</label>
+                            <input type="text" id="editVariantTitle" name="variants[0].title" th:value="${product.variants[0].title}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editSku">SKU</label>
+                            <input type="text" id="editSku" name="variants[0].sku" th:value="${product.variants[0].sku}">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editPrice">Price (kr) *</label>
+                            <input type="number" id="editPrice" name="variants[0].price" step="0.01" required th:value="${product.variants[0].price}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editCompareAtPrice">Compare Price (kr)</label>
+                            <input type="number" id="editCompareAtPrice" name="variants[0].compareAtPrice" step="0.01" th:value="${product.variants[0].compareAtPrice}">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editOption1">Color</label>
+                            <input type="text" id="editOption1" name="variants[0].option1" th:value="${product.variants[0].option1}">
+                        </div>
+                        <div class="form-group">
+                            <label for="editOption2">Size</label>
+                            <input type="text" id="editOption2" name="variants[0].option2" th:value="${product.variants[0].option2}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editImageUrl">Image URL</label>
+                        <input type="url" id="editImageUrl" name="variants[0].imageUrl" th:value="${product.variants[0].imageUrl}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="variants[0].available" value="true"
+                                   th:checked="${product.variants[0].available}"
+                                   style="width: auto; margin-right: 0.5rem;">
+                            Available for sale
+                        </label>
+                    </div>
+                </th:block>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('editProductModal').close()">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-check"></i>
+                    Update Product
+                </button>
+            </div>
+        </form>
+    </th:block>
+</body>
+</html>
