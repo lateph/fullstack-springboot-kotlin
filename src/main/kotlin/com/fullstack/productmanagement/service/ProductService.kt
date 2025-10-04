@@ -84,9 +84,30 @@ class ProductService(
 
         productRepository.save(updatedProduct)
 
-        // For simplicity, we'll keep existing variants
-        // In a real app, you'd handle variant updates more carefully
+        // Update the first variant if provided
         val variants = variantRepository.findByProductId(id)
+        if (request.variants.isNotEmpty() && variants.isNotEmpty()) {
+            val variantReq = request.variants[0]
+            val existingVariant = variants[0]
+
+            val updatedVariant = Variant(
+                id = existingVariant.id,
+                productId = id,
+                title = variantReq.title,
+                sku = variantReq.sku,
+                price = variantReq.price,
+                compareAtPrice = variantReq.compareAtPrice,
+                option1 = variantReq.option1,
+                option2 = variantReq.option2,
+                imageUrl = variantReq.imageUrl,
+                available = variantReq.available,
+                createdAt = existingVariant.createdAt
+            )
+
+            variantRepository.save(updatedVariant)
+
+            return ProductResponse.from(updatedProduct, listOf(updatedVariant) + variants.drop(1))
+        }
 
         return ProductResponse.from(updatedProduct, variants)
     }

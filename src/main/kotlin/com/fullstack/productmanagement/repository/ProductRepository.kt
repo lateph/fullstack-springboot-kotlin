@@ -73,6 +73,7 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
             WHERE LOWER(title) LIKE LOWER(:query)
                OR LOWER(vendor) LIKE LOWER(:query)
                OR LOWER(product_type) LIKE LOWER(:query)
+               OR LOWER(handle) LIKE LOWER(:query)
             ORDER BY created_at DESC
             """.trimIndent()
         )

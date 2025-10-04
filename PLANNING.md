@@ -78,29 +78,35 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] Implement HTMX delete with confirmation
 - [x] Create HTMX form to add new product (modal with dialog)
 - [x] Test all HTMX interactions (fully functional)
+- [ ] **Future Improvement:** Add/Edit forms currently only handle first variant
 
 ## Phase 4: AI-Generated Features
 
 ### 4.1 Search Feature
-- [ ] Create new page with search box
-- [ ] Implement active search (updates as you type)
-- [ ] Use HTMX for dynamic table updates
-- [ ] Review AI-generated code
-- [ ] Manual improvements if needed
+- [x] Search box integrated into main page
+- [x] Implement active search (updates as you type with 500ms delay)
+- [x] Use HTMX for dynamic table updates
+- [x] Backend search queries product title, vendor, type, and handle
+- [x] **Manual Improvement:** Added loading indicator with spinning icon
+- [x] **Manual Improvement:** Added clear button to reset search
+- [x] **Manual Improvement:** Extended search to include handle field
 
 ### 4.2 Update Product Feature
-- [ ] Add "Edit" link on main product page
-- [ ] Create update product page
-- [ ] Implement update endpoint
-- [ ] Review AI-generated code
-- [ ] Manual improvements if needed
+- [x] Add "Edit" link on main product page
+- [x] Create update product modal with HTMX
+- [x] Implement update endpoint
+- [x] Fixed checkbox issue (available field)
+- [x] Fixed variant update logic (was only updating product fields)
+- [ ] **Future Improvement:** Support updating all variants, not just first one
 
 ### 4.3 Delete Product Feature
-- [ ] Add delete button to product rows
-- [ ] Implement `<dialog>` for delete confirmation
-- [ ] Create delete endpoint
-- [ ] Review AI-generated code
-- [ ] Manual improvements if needed
+- [x] Add delete button to product rows
+- [x] Create delete endpoint
+- [x] Cascading delete removes associated variants (FK constraint)
+- [x] **Manual Improvement:** Replaced basic hx-confirm with custom modal dialog
+- [x] **Manual Improvement:** Better UX with red gradient header and warning message
+- [x] **Manual Improvement:** Shows product name in confirmation
+- [x] **Manual Improvement:** Smooth row removal animation
 
 ### 4.4 Custom Feature (Choose One)
 - [ ] Decide on feature (ideas: bulk operations, export to CSV, product categories, etc.)
@@ -189,6 +195,26 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [ ] Proper use of Web Awesome components
 - [ ] HTMX for all dynamic updates
 - [ ] Latest tooling versions demonstrated
+
+## Known Issues & Future Improvements
+
+### Variant Management Limitation
+**Current State:**
+- Add Product form only creates one variant per product
+- Edit Product form only updates the first variant
+- Products fetched from API have multiple variants (up to 15+ per product)
+
+**Impact:**
+- Works fine for simple products with single variant
+- Not suitable for products with multiple color/size combinations
+- Could cause data loss when editing multi-variant products
+
+**Future Enhancement:**
+- [ ] Add dynamic variant management in forms
+- [ ] Support adding/removing multiple variants
+- [ ] Update all variants, not just the first one
+- [ ] Add variant-specific edit/delete actions
+- [ ] Consider using JavaScript for better UX (dynamic form rows)
 
 ## Notes
 - Focus on code quality over quantity

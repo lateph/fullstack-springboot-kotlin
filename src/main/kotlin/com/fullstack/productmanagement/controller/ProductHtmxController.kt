@@ -61,7 +61,7 @@ class ProductHtmxController(
         @RequestParam("variants[0].option1", required = false) variantOption1: String?,
         @RequestParam("variants[0].option2", required = false) variantOption2: String?,
         @RequestParam("variants[0].imageUrl", required = false) variantImageUrl: String?,
-        @RequestParam("variants[0].available", required = false, defaultValue = "true") variantAvailable: Boolean,
+        @RequestParam("variants[0].available", defaultValue = "false") variantAvailable: Boolean,
         model: Model
     ): String {
         // Build variant request
@@ -121,7 +121,7 @@ class ProductHtmxController(
         @RequestParam("variants[0].option1", required = false) variantOption1: String?,
         @RequestParam("variants[0].option2", required = false) variantOption2: String?,
         @RequestParam("variants[0].imageUrl", required = false) variantImageUrl: String?,
-        @RequestParam("variants[0].available", required = false, defaultValue = "true") variantAvailable: Boolean
+        @RequestParam("variants[0].available", defaultValue = "false") variantAvailable: Boolean
     ): String {
         // Build variant request
         val variantRequest = VariantRequest(
