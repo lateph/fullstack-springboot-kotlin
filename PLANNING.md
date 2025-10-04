@@ -111,117 +111,30 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] **Manual Improvement:** Shows product name in confirmation
 - [x] **Manual Improvement:** Smooth row removal animation
 
-### 4.4 Custom Feature (Choose One)
-- [ ] Decide on feature (ideas: bulk operations, export to CSV, product categories, etc.)
-- [ ] Generate with AI
-- [ ] Review and improve code
-- [ ] Document choice and implementation
+### 4.4 Custom Feature - View All Variants
+- [x] Decided on feature: View all product variants with images and details
+- [x] Created variant details modal with HTMX integration
+- [x] Implemented card-based layout with variant images
+- [x] Added "View (N)" button showing variant count
+- [x] Display variant details: title, price, sale badge, options, SKU, availability
+- [x] Responsive grid layout with proper image handling
+- [x] **AI-Generated:** Initial modal structure and HTMX endpoint
+- [x] **Manual Improvement:** Enhanced card styling with badges and icons
+- [x] **Manual Improvement:** Added variant numbering and image placeholders
 
-## Phase 5: Testing & Documentation
+## Phase 5: Web Awesome Migration & Final Polish
 
-### 5.1 Testing
-- [ ] Test all endpoints via IntelliJ HTTP client
-- [ ] Verify scheduled job execution
-- [ ] Test all HTMX interactions
-- [ ] Verify Web Awesome components rendering
-- [ ] Database validation via IntelliJ DB client
+### 5.1 Migrate to Web Awesome Components
+- [ ] Add Web Awesome library to project
+- [ ] Replace plain buttons with `<wa-button>` components
+- [ ] Replace HTML5 dialogs with `<wa-dialog>` components
+- [ ] Replace input fields with `<wa-input>` components
+- [ ] Apply Web Awesome design tokens for consistent styling
+- [ ] Test all components for proper rendering and functionality
 
-### 5.2 Git & Version Control
-- [ ] Commit initial setup
-- [ ] Commit each major feature separately
-- [ ] Track AI-generated changes via git diff
-- [ ] Push to public GitHub repository
-
-### 5.3 Loom Recording
-- [ ] Record code walkthrough
-- [ ] Demonstrate working web app
-- [ ] Show scheduled job execution
-- [ ] Explain database schema decisions
-- [ ] Demo all HTMX features
-- [ ] Show IntelliJ tools usage (DB client, HTTP client, Git)
-- [ ] Show project settings (latest JVM)
-- [ ] Explain AI collaboration approach
-
-## Key Considerations
-
-### Database Design
-- **Decision:** 2-table approach (products + variants) with foreign keys
-
-**Products Table:**
-- id (BIGINT, PK)
-- title (VARCHAR)
-- handle (VARCHAR)
-- vendor (VARCHAR)
-- product_type (VARCHAR)
-- created_at (TIMESTAMP)
-- updated_at (TIMESTAMP)
-
-**Variants Table:**
-- id (BIGINT, PK)
-- product_id (BIGINT, FK)
-- title (VARCHAR)
-- sku (VARCHAR)
-- price (DECIMAL)
-- compare_at_price (DECIMAL)
-- option1 (VARCHAR) -- color
-- option2 (VARCHAR) -- size
-- image_url (VARCHAR) -- variant image
-- available (BOOLEAN)
-- created_at (TIMESTAMP)
-
-### Fields to Store (Key fields from API)
-1. Product ID & Title
-2. Variant Price & Availability
-3. Options (Color/Size)
-4. Image URL per variant
-5. SKU & Vendor info
-
-### Web Awesome Components to Use
-- Buttons (wa-button)
-- Dialog (wa-dialog)
-- Input fields (wa-input)
-- Table styling with design tokens
-
-### AI Tool Choice
-- [ ] Claude Code (recommended for IDE integration)
-- [ ] JetBrains Junie
-- [ ] OpenAI Codex
-- [ ] Other (specify)
-
-## Deliverables Checklist
-
-- [ ] Working Spring Boot application
-- [ ] Public GitHub repository
-- [ ] All features implemented and tested
-- [ ] Loom recording with code explanation
-- [ ] Clean git history showing AI contributions
-- [ ] Proper use of Web Awesome components
-- [ ] HTMX for all dynamic updates
-- [ ] Latest tooling versions demonstrated
-
-## Known Issues & Future Improvements
-
-### Variant Management Limitation
-**Current State:**
-- Add Product form only creates one variant per product
-- ~~Edit Product form only updates the first variant~~ **FIXED**: Now updates all variants
-- Products fetched from API have multiple variants (up to 15+ per product)
-- Edit form displays all variants in a scrollable table
-
-**Completed Improvements:**
-- ✅ Edit form shows all variants in table format
-- ✅ All variants editable with single submit
-- ✅ Variants matched by ID for reliable updates
-- ✅ Image URLs preserved during updates
-
-**Remaining Future Enhancements:**
-- [ ] Add Product form: Support creating multiple variants at once
-- [ ] Add dynamic variant add/remove functionality
-- [ ] Add variant-specific delete actions
-- [ ] Consider using JavaScript for richer UX (drag-to-reorder, etc.)
-
-## Notes
-- Focus on code quality over quantity
-- Show mastery of IntelliJ tools during Loom
-- Explain AI collaboration process clearly
-- Highlight manual improvements over AI code
+### 5.2 Documentation & Testing
+- [x] Create README.md with project documentation
+- [ ] Add API documentation with example requests
+- [ ] Verify all HTMX interactions work correctly
+- [ ] Test scheduled job execution and data synchronization
+- [ ] Validate database schema and relationships
