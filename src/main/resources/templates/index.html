@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Management</title>
 
-    <!-- Web Awesome Icons & Styles -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <!-- Web Awesome Styles & Components -->
+    <link rel="stylesheet" href="https://early.webawesome.com/webawesome@3.0.0-beta.6/dist/styles/webawesome.css" />
+    <script type="module" src="https://early.webawesome.com/webawesome@3.0.0-beta.6/dist/webawesome.loader.js"></script>
+
 
     <!-- HTMX -->
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
@@ -19,91 +21,43 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #f5f5f5;
-            color: #333;
+            background: var(--wa-color-surface-low);
             line-height: 1.6;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: var(--wa-space-l);
         }
 
         header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 2rem 0;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: var(--wa-space-xl) 0;
+            margin-bottom: var(--wa-space-l);
+            box-shadow: var(--wa-shadow-s);
         }
 
         header h1 {
-            font-size: 2rem;
+            font-size: var(--wa-font-size-2xl);
             font-weight: 700;
         }
 
         header p {
             opacity: 0.9;
-            margin-top: 0.5rem;
+            margin-top: var(--wa-space-xs);
         }
 
         .actions {
             background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: var(--wa-space-l);
+            border-radius: var(--wa-panel-border-radius);
+            margin-bottom: var(--wa-space-l);
+            box-shadow: var(--wa-shadow-s);
             display: flex;
-            gap: 1rem;
+            gap: var(--wa-space-m);
             align-items: center;
-        }
-
-        .btn {
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #5568d3;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-success {
-            background: #48bb78;
-            color: white;
-        }
-
-        .btn-success:hover {
-            background: #38a169;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
-        }
-
-        .btn-danger {
-            background: #f56565;
-            color: white;
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-        }
-
-        .btn-danger:hover {
-            background: #e53e3e;
         }
 
         .search-box {
@@ -111,24 +65,10 @@
             max-width: 400px;
         }
 
-        .search-box input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 6px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .search-box input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
         .card {
             background: white;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: var(--wa-panel-border-radius);
+            box-shadow: var(--wa-shadow-s);
             overflow: hidden;
         }
 
@@ -138,78 +78,59 @@
         }
 
         thead {
-            background: #f7fafc;
+            background: var(--wa-color-surface-low);
         }
 
         th {
-            padding: 1rem;
+            padding: var(--wa-space-m);
             text-align: left;
             font-weight: 600;
-            color: #4a5568;
-            border-bottom: 2px solid #e2e8f0;
-            font-size: 0.875rem;
+            color: var(--wa-color-neutral-on-quiet);
+            border-bottom: 2px solid var(--wa-color-surface-border);
+            font-size: var(--wa-font-size-xs);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         td {
-            padding: 1rem;
-            border-bottom: 1px solid #e2e8f0;
+            padding: var(--wa-space-m);
+            border-bottom: 1px solid var(--wa-color-surface-border);
         }
 
         tbody tr:hover {
-            background: #f7fafc;
+            background: var(--wa-color-surface-low);
         }
 
         .product-image {
             width: 60px;
             height: 60px;
             object-fit: cover;
-            border-radius: 6px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .badge-success {
-            background: #c6f6d5;
-            color: #22543d;
-        }
-
-        .badge-danger {
-            background: #fed7d7;
-            color: #742a2a;
+            border-radius: var(--wa-border-radius-m);
         }
 
         .price {
             font-weight: 600;
-            color: #667eea;
+            color: var(--wa-color-brand-on-normal);
         }
 
         .loading {
             text-align: center;
-            padding: 2rem;
-            color: #718096;
+            padding: var(--wa-space-xl);
+            color: var(--wa-color-neutral-on-quiet);
         }
 
         .empty-state {
             text-align: center;
-            padding: 4rem 2rem;
-            color: #718096;
+            padding: var(--wa-space-3xl) var(--wa-space-xl);
+            color: var(--wa-color-neutral-on-quiet);
         }
 
-        .empty-state i {
+        .empty-state wa-icon {
             font-size: 4rem;
-            margin-bottom: 1rem;
+            margin-bottom: var(--wa-space-m);
             opacity: 0.3;
         }
 
-        /* HTMX loading indicator */
         .htmx-indicator {
             display: none;
         }
@@ -222,114 +143,22 @@
             display: inline;
         }
 
-        /* Modal Dialog */
-        dialog {
-            border: none;
-            border-radius: 12px;
-            padding: 0;
-            max-width: 600px;
-            width: 90%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-
-        dialog::backdrop {
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-header h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .close-btn {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s;
-        }
-
-        .close-btn:hover {
-            background: rgba(255,255,255,0.3);
-        }
-
-        .modal-body {
-            padding: 2rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: #4a5568;
-        }
-
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 6px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            gap: var(--wa-space-m);
         }
 
-        .modal-footer {
-            padding: 1.5rem;
-            background: #f7fafc;
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: #4a5568;
-        }
-
-        .btn-secondary:hover {
-            background: #cbd5e0;
+        .wa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         }
     </style>
 </head>
 <body>
     <header>
         <div class="container">
-            <h1><i class="fa-solid fa-box"></i> Product Management System</h1>
+            <h1><wa-icon name="box" variant="solid"></wa-icon> Product Management System</h1>
             <p>Manage your products with ease using HTMX & Thymeleaf</p>
         </div>
     </header>
@@ -337,16 +166,16 @@
     <div class="container">
         <!-- Actions Bar -->
         <div class="actions">
-            <button class="btn btn-primary"
+            <wa-button variant="brand"
                     hx-get="/htmx/products"
                     hx-target="#product-table-body"
                     hx-swap="innerHTML">
-                <i class="fa-solid fa-rotate"></i>
+                <wa-icon slot="start" name="rotate" variant="solid"></wa-icon>
                 Load Products
-            </button>
+            </wa-button>
 
             <div class="search-box">
-                <input type="text"
+                <wa-input type="text"
                        id="searchInput"
                        name="q"
                        placeholder="Search products..."
@@ -354,22 +183,19 @@
                        hx-trigger="keyup changed delay:500ms"
                        hx-target="#product-table-body"
                        hx-swap="innerHTML"
-                       hx-indicator="#search-indicator">
-                <span id="search-indicator" class="htmx-indicator" style="margin-left: 0.5rem;">
-                    <i class="fa-solid fa-spinner fa-spin"></i> Searching...
+                       hx-indicator="#search-indicator"
+                       with-clear>
+                    <wa-icon slot="start" name="magnifying-glass"></wa-icon>
+                </wa-input>
+                <span id="search-indicator" class="htmx-indicator">
+                    <wa-icon name="spinner" variant="solid"></wa-icon> Searching...
                 </span>
             </div>
-            <button class="btn btn-secondary"
-                    onclick="document.getElementById('searchInput').value = ''; htmx.trigger('#searchInput', 'keyup');"
-                    style="margin-left: -0.5rem;">
-                <i class="fa-solid fa-xmark"></i>
-                Clear
-            </button>
 
-            <button class="btn btn-success" onclick="document.getElementById('addProductModal').showModal()">
-                <i class="fa-solid fa-plus"></i>
+            <wa-button variant="success" onclick="document.getElementById('addProductModal').open = true">
+                <wa-icon slot="start" name="plus" variant="solid"></wa-icon>
                 Add Product
-            </button>
+            </wa-button>
         </div>
 
         <!-- Product Table -->
@@ -393,7 +219,7 @@
                        hx-swap="innerHTML">
                     <tr>
                         <td colspan="8" class="empty-state">
-                            <i class="fa-solid fa-box-open"></i>
+                            <wa-icon name="box-open" variant="solid"></wa-icon>
                             <p>Click "Load Products" to view all products</p>
                         </td>
                     </tr>
@@ -403,179 +229,102 @@
     </div>
 
     <!-- Add Product Modal -->
-    <dialog id="addProductModal">
-        <div class="modal-header">
-            <h2><i class="fa-solid fa-plus-circle"></i> Add New Product</h2>
-            <button class="close-btn" onclick="document.getElementById('addProductModal').close()">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+    <wa-dialog id="addProductModal" label="Add New Product">
+        <wa-icon slot="icon" name="plus-circle" variant="solid"></wa-icon>
 
         <form hx-post="/htmx/products"
               hx-target="#product-table-body"
               hx-swap="beforeend"
-              hx-on::after-request="if(event.detail.successful) document.getElementById('addProductModal').close(); this.reset();">
+              hx-on::after-request="if(event.detail.successful) { document.getElementById('addProductModal').open = false; this.reset(); }">
 
-            <div class="modal-body">
-                <h3 style="margin-bottom: 1rem; color: #4a5568;">Product Information</h3>
+            <h3>Product Information</h3>
 
-                <div class="form-group">
-                    <label for="title">Product Title *</label>
-                    <input type="text" id="title" name="title" required placeholder="e.g., Relaxed Mesh T-Shirt">
-                </div>
+            <wa-input label="Product Title *" type="text" id="title" name="title" required placeholder="e.g., Relaxed Mesh T-Shirt"></wa-input>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="vendor">Vendor</label>
-                        <input type="text" id="vendor" name="vendor" placeholder="e.g., FAMME">
-                    </div>
-                    <div class="form-group">
-                        <label for="productType">Product Type</label>
-                        <input type="text" id="productType" name="productType" placeholder="e.g., T-Shirt">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="handle">Handle (URL slug)</label>
-                    <input type="text" id="handle" name="handle" placeholder="e.g., relaxed-mesh-tshirt">
-                </div>
-
-                <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;">
-
-                <h3 style="margin-bottom: 1rem; color: #4a5568;">Variant Details</h3>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="variantTitle">Variant Title</label>
-                        <input type="text" id="variantTitle" name="variants[0].title" placeholder="e.g., Black / M">
-                    </div>
-                    <div class="form-group">
-                        <label for="sku">SKU</label>
-                        <input type="text" id="sku" name="variants[0].sku" placeholder="e.g., TSH-001">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="price">Price (kr) *</label>
-                        <input type="number" id="price" name="variants[0].price" step="0.01" required placeholder="299.00">
-                    </div>
-                    <div class="form-group">
-                        <label for="compareAtPrice">Compare Price (kr)</label>
-                        <input type="number" id="compareAtPrice" name="variants[0].compareAtPrice" step="0.01" placeholder="399.00">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="option1">Color</label>
-                        <input type="text" id="option1" name="variants[0].option1" placeholder="e.g., Black">
-                    </div>
-                    <div class="form-group">
-                        <label for="option2">Size</label>
-                        <input type="text" id="option2" name="variants[0].option2" placeholder="e.g., M">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="imageUrl">Image URL</label>
-                    <input type="url" id="imageUrl" name="variants[0].imageUrl" placeholder="https://example.com/image.jpg">
-                </div>
-
-                <div class="form-group">
-                    <label>
-                        <input type="hidden" name="variants[0].available" value="false">
-                        <input type="checkbox" name="variants[0].available" value="true" checked style="width: auto; margin-right: 0.5rem;">
-                        Available for sale
-                    </label>
-                </div>
+            <div class="form-row">
+                <wa-input label="Vendor" type="text" id="vendor" name="vendor" placeholder="e.g., FAMME"></wa-input>
+                <wa-input label="Product Type" type="text" id="productType" name="productType" placeholder="e.g., T-Shirt"></wa-input>
             </div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="document.getElementById('addProductModal').close()">
-                    Cancel
-                </button>
-                <button type="submit" class="btn btn-success">
-                    <i class="fa-solid fa-check"></i>
-                    Add Product
-                </button>
+            <wa-input label="Handle (URL slug)" type="text" id="handle" name="handle" placeholder="e.g., relaxed-mesh-tshirt"></wa-input>
+
+            <wa-divider></wa-divider>
+
+            <h3>Variant Details</h3>
+
+            <div class="form-row">
+                <wa-input label="Variant Title" type="text" id="variantTitle" name="variants[0].title" placeholder="e.g., Black / M"></wa-input>
+                <wa-input label="SKU" type="text" id="sku" name="variants[0].sku" placeholder="e.g., TSH-001"></wa-input>
             </div>
+
+            <div class="form-row">
+                <wa-input label="Price (kr) *" type="number" id="price" name="variants[0].price" step="0.01" required placeholder="299.00"></wa-input>
+                <wa-input label="Compare Price (kr)" type="number" id="compareAtPrice" name="variants[0].compareAtPrice" step="0.01" placeholder="399.00"></wa-input>
+            </div>
+
+            <div class="form-row">
+                <wa-input label="Color" type="text" id="option1" name="variants[0].option1" placeholder="e.g., Black"></wa-input>
+                <wa-input label="Size" type="text" id="option2" name="variants[0].option2" placeholder="e.g., M"></wa-input>
+            </div>
+
+            <wa-input label="Image URL" type="url" id="imageUrl" name="variants[0].imageUrl" placeholder="https://example.com/image.jpg"></wa-input>
+
+            <wa-checkbox name="variants[0].available" value="true" checked>Available for sale</wa-checkbox>
+            <input type="hidden" name="variants[0].available" value="false">
+
+            <wa-button slot="footer" variant="neutral" type="button" data-dialog="close">Cancel</wa-button>
+            <wa-button slot="footer" variant="success" type="submit">
+                <wa-icon slot="start" name="check" variant="solid"></wa-icon>
+                Add Product
+            </wa-button>
         </form>
-    </dialog>
+    </wa-dialog>
 
     <!-- Edit Product Modal -->
-    <dialog id="editProductModal">
-        <div class="modal-header">
-            <h2><i class="fa-solid fa-pen-to-square"></i> Edit Product</h2>
-            <button class="close-btn" onclick="document.getElementById('editProductModal').close()">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+    <wa-dialog id="editProductModal" label="Edit Product">
+        <wa-icon slot="icon" name="pen-to-square" variant="solid"></wa-icon>
 
         <div id="editProductForm">
             <!-- HTMX will load the edit form here -->
-            <div style="padding: 2rem; text-align: center; color: #718096;">
-                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem;"></i>
-                <p style="margin-top: 1rem;">Loading product data...</p>
+            <div class="loading">
+                <wa-spinner></wa-spinner>
+                <p>Loading product data...</p>
             </div>
         </div>
-    </dialog>
+    </wa-dialog>
 
     <!-- Delete Confirmation Modal -->
-    <dialog id="deleteProductModal">
-        <div class="modal-header" style="background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);">
-            <h2><i class="fa-solid fa-triangle-exclamation"></i> Confirm Delete</h2>
-            <button class="close-btn" onclick="document.getElementById('deleteProductModal').close()">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+    <wa-dialog id="deleteProductModal" label="Confirm Delete">
+        <wa-icon slot="icon" name="triangle-exclamation" variant="solid"></wa-icon>
 
-        <div class="modal-body">
-            <p style="font-size: 1.1rem; margin-bottom: 1rem;">
-                Are you sure you want to delete this product?
-            </p>
-            <p style="color: #718096; margin-bottom: 1.5rem;">
-                <strong id="deleteProductName"></strong>
-            </p>
-            <p style="color: #e53e3e; font-size: 0.9rem;">
-                <i class="fa-solid fa-info-circle"></i> This action cannot be undone. All associated variants will also be deleted.
-            </p>
-        </div>
+        <p>Are you sure you want to delete this product?</p>
+        <p><strong id="deleteProductName"></strong></p>
+        <wa-callout variant="danger" appearance="outlined">
+            <wa-icon slot="icon" name="info-circle" variant="solid"></wa-icon>
+            This action cannot be undone. All associated variants will also be deleted.
+        </wa-callout>
 
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" onclick="document.getElementById('deleteProductModal').close()">
-                Cancel
-            </button>
-            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
-                <i class="fa-solid fa-trash"></i>
-                Delete Product
-            </button>
-        </div>
-    </dialog>
+        <wa-button slot="footer" variant="neutral" type="button" data-dialog="close">Cancel</wa-button>
+        <wa-button slot="footer" variant="danger" type="button" id="confirmDeleteBtn">
+            <wa-icon slot="start" name="trash" variant="solid"></wa-icon>
+            Delete Product
+        </wa-button>
+    </wa-dialog>
 
     <!-- View Variants Modal -->
-    <dialog id="viewVariantsModal" style="max-width: 900px; width: 95%;">
-        <div class="modal-header" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
-            <h2><i class="fa-solid fa-eye"></i> View All Variants</h2>
-            <button class="close-btn" onclick="document.getElementById('viewVariantsModal').close()">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+    <wa-dialog id="viewVariantsModal" label="View All Variants">
+        <wa-icon slot="icon" name="eye" variant="solid"></wa-icon>
 
-        <div id="variantDetailsContent" style="max-height: 75vh; overflow-y: auto;">
+        <div id="variantDetailsContent">
             <!-- HTMX will load variant details here -->
-            <div style="padding: 2rem; text-align: center; color: #718096;">
-                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem;"></i>
-                <p style="margin-top: 1rem;">Loading variant details...</p>
+            <div class="loading">
+                <wa-spinner></wa-spinner>
+                <p>Loading variant details...</p>
             </div>
         </div>
 
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" onclick="document.getElementById('viewVariantsModal').close()">
-                Close
-            </button>
-        </div>
-    </dialog>
+        <wa-button slot="footer" variant="neutral" type="button" data-dialog="close">Close</wa-button>
+    </wa-dialog>
 
     <script>
         // Delete confirmation handler
@@ -586,7 +335,7 @@
             deleteProductId = productId;
             deleteProductRow = rowElement;
             document.getElementById('deleteProductName').textContent = productName;
-            document.getElementById('deleteProductModal').showModal();
+            document.getElementById('deleteProductModal').open = true;
         }
 
         document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
@@ -596,7 +345,7 @@
                     target: deleteProductRow,
                     swap: 'outerHTML swap:1s'
                 }).then(() => {
-                    document.getElementById('deleteProductModal').close();
+                    document.getElementById('deleteProductModal').open = false;
                     deleteProductId = null;
                     deleteProductRow = null;
                 });

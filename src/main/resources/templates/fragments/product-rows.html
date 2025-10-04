@@ -5,7 +5,7 @@
     <th:block th:fragment="product-rows">
         <tr th:if="${products.isEmpty()}">
             <td colspan="8" class="empty-state">
-                <i class="fa-solid fa-box-open"></i>
+                <wa-icon name="box-open" variant="solid"></wa-icon>
                 <p>No products found</p>
             </td>
         </tr>
@@ -18,15 +18,15 @@
                      th:alt="${product.title}"
                      class="product-image">
                 <div th:unless="${!product.variants.isEmpty() && product.variants[0].imageUrl != null}"
-                     style="width: 60px; height: 60px; background: #e2e8f0; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
-                    <i class="fa-solid fa-image" style="color: #cbd5e0;"></i>
+                     class="product-image" style="background: var(--wa-color-surface-low); display: flex; align-items: center; justify-content: center;">
+                    <wa-icon name="image" variant="solid" style="color: var(--wa-color-neutral-on-quiet); opacity: 0.5;"></wa-icon>
                 </div>
             </td>
 
             <!-- Product Info -->
             <td>
                 <strong th:text="${product.title}">Product Title</strong><br>
-                <small style="color: #718096;" th:text="${product.handle}">product-handle</small>
+                <small style="color: var(--wa-color-neutral-on-quiet);" th:text="${product.handle}">product-handle</small>
             </td>
 
             <!-- Vendor -->
@@ -45,44 +45,44 @@
 
             <!-- Variant Count -->
             <td>
-                <span class="badge badge-success" th:text="${product.variants.size()} + ' variants'">0 variants</span>
+                <wa-badge variant="neutral" appearance="outlined" th:text="${product.variants.size()} + ' variants'">0 variants</wa-badge>
             </td>
 
             <!-- Availability -->
             <td>
-                <span th:if="${!product.variants.isEmpty() && product.variants[0].available}"
-                      class="badge badge-success">
-                    <i class="fa-solid fa-check"></i> Available
-                </span>
-                <span th:unless="${!product.variants.isEmpty() && product.variants[0].available}"
-                      class="badge badge-danger">
-                    <i class="fa-solid fa-xmark"></i> Out of Stock
-                </span>
+                <wa-badge th:if="${!product.variants.isEmpty() && product.variants[0].available}"
+                      variant="success" appearance="filled">
+                    <wa-icon name="check" variant="solid"></wa-icon> Available
+                </wa-badge>
+                <wa-badge th:unless="${!product.variants.isEmpty() && product.variants[0].available}"
+                      variant="danger" appearance="filled">
+                    <wa-icon name="xmark" variant="solid"></wa-icon> Out of Stock
+                </wa-badge>
             </td>
 
             <!-- Actions -->
             <td>
-                <button class="btn btn-success" style="margin-right: 0.5rem;"
+                <wa-button variant="success" size="small" style="margin-right: var(--wa-space-xs);"
                         th:attr="hx-get='/htmx/products/' + ${product.id} + '/variants'"
                         hx-target="#variantDetailsContent"
                         hx-swap="innerHTML"
-                        onclick="document.getElementById('viewVariantsModal').showModal()">
-                    <i class="fa-solid fa-eye"></i>
+                        onclick="document.getElementById('viewVariantsModal').open = true">
+                    <wa-icon slot="start" name="eye" variant="solid"></wa-icon>
                     View (<span th:text="${product.variants.size()}">0</span>)
-                </button>
-                <button class="btn btn-primary" style="margin-right: 0.5rem;"
+                </wa-button>
+                <wa-button variant="brand" size="small" style="margin-right: var(--wa-space-xs);"
                         th:attr="hx-get='/htmx/products/' + ${product.id} + '/edit'"
                         hx-target="#editProductForm"
                         hx-swap="innerHTML"
-                        onclick="document.getElementById('editProductModal').showModal()">
-                    <i class="fa-solid fa-pen"></i>
+                        onclick="document.getElementById('editProductModal').open = true">
+                    <wa-icon slot="start" name="pen" variant="solid"></wa-icon>
                     Edit
-                </button>
-                <button class="btn btn-danger"
+                </wa-button>
+                <wa-button variant="danger" size="small"
                         th:attr="onclick='showDeleteConfirmation(' + ${product.id} + ', \'' + ${product.title} + '\', this.closest(\'tr\'))'">
-                    <i class="fa-solid fa-trash"></i>
+                    <wa-icon slot="start" name="trash" variant="solid"></wa-icon>
                     Delete
-                </button>
+                </wa-button>
             </td>
         </tr>
     </th:block>
