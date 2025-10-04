@@ -22,9 +22,10 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] Initialize Git repository
 
 ### 1.2 Database Setup
-- [ ] Design database schema (products table - consider JSONB or multiple tables for variants)
-- [ ] Create Flyway migration for initial table setup
-- [ ] Select 3-5 key fields to store from API response
+- [x] Design database schema (2-table approach: products + variants)
+- [x] Create Flyway migration for initial table setup
+- [x] Select 3-5 key fields to store from API response
+- [x] Verify database tables created successfully
 
 ### 1.3 Development Tools Setup
 - [ ] Configure IntelliJ Ultimate (EAP if needed)
@@ -35,11 +36,12 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 ## Phase 2: Backend Development
 
 ### 2.1 Scheduled Job
-- [ ] Create @Scheduled job to fetch products from https://famme.no/products.json
-- [ ] Set initialDelay=0 for immediate execution at startup
-- [ ] Limit to 50 products
-- [ ] Handle product variants (JSONB or FK relationships)
-- [ ] Save selected fields to database
+- [x] Create @Scheduled job to fetch products from https://famme.no/products.json
+- [x] Set initialDelay=0 for immediate execution at startup
+- [x] Limit to 50 products (API returned 30 products)
+- [x] Handle product variants (FK relationships)
+- [x] Save selected fields to database
+- [x] Verify data saved correctly (30 products, 453 variants)
 
 ### 2.2 API Endpoints
 - [ ] GET endpoint to fetch products from database
@@ -117,15 +119,36 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 ## Key Considerations
 
 ### Database Design
-- **Option 1:** Single table with JSONB for variants
-- **Option 2:** Multiple tables (products + variants) with foreign keys
-- Decision: _[Choose based on query patterns]_
+- **Decision:** 2-table approach (products + variants) with foreign keys
 
-### Fields to Store (3-5 fields)
-1. Product ID
-2. Title
-3. Price
-4. _[Add 1-2 more]_
+**Products Table:**
+- id (BIGINT, PK)
+- title (VARCHAR)
+- handle (VARCHAR)
+- vendor (VARCHAR)
+- product_type (VARCHAR)
+- created_at (TIMESTAMP)
+- updated_at (TIMESTAMP)
+
+**Variants Table:**
+- id (BIGINT, PK)
+- product_id (BIGINT, FK)
+- title (VARCHAR)
+- sku (VARCHAR)
+- price (DECIMAL)
+- compare_at_price (DECIMAL)
+- option1 (VARCHAR) -- color
+- option2 (VARCHAR) -- size
+- image_url (VARCHAR) -- variant image
+- available (BOOLEAN)
+- created_at (TIMESTAMP)
+
+### Fields to Store (Key fields from API)
+1. Product ID & Title
+2. Variant Price & Availability
+3. Options (Color/Size)
+4. Image URL per variant
+5. SKU & Vendor info
 
 ### Web Awesome Components to Use
 - Buttons (wa-button)
