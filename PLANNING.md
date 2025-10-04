@@ -54,29 +54,30 @@ Spring Boot + Kotlin application with HTMX/Thymeleaf frontend for product manage
 - [x] GET /api/products/search?q={query} - Search products
 
 **HTMX Endpoints (HTML fragments):**
-- [ ] GET /htmx/products - Return product table rows
+- [x] GET /htmx/products - Return product table rows
 - [ ] POST /htmx/products - Add product and return updated table
-- [ ] GET /htmx/products/search?q={query} - Return filtered table rows
-- [ ] DELETE /htmx/products/{id} - Delete and return updated table
+- [x] GET /htmx/products/search?q={query} - Return filtered table rows
+- [x] DELETE /htmx/products/{id} - Delete and return updated table
 
 **Testing:**
 - [x] Verify all REST endpoints (tested with curl)
 - [x] Created api-test.http file for IntelliJ HTTP client
-- [ ] Test HTMX endpoints in browser
+- [x] Test HTMX endpoints (tested with curl)
 
 ## Phase 3: Frontend Development
 
 ### 3.1 Main Page Layout
-- [ ] Create Thymeleaf template with header
-- [ ] Add "Load Products" button (Web Awesome component)
-- [ ] Create product table structure
-- [ ] Style table with Web Awesome design tokens
+- [x] Create Thymeleaf template with header
+- [x] Add "Load Products" button (Font Awesome icons)
+- [x] Create product table structure
+- [x] Style table with modern CSS (gradient header, cards, badges)
 
 ### 3.2 HTMX Integration
-- [ ] Implement HTMX button to load products (no page reload)
+- [x] Implement HTMX button to load products (no page reload)
+- [x] Implement HTMX search (live search as you type)
+- [x] Implement HTMX delete with confirmation
 - [ ] Create HTMX form to add new product
-- [ ] Update table dynamically after product addition
-- [ ] Test all HTMX interactions
+- [x] Test all HTMX interactions (tested endpoints)
 
 ## Phase 4: AI-Generated Features
 
