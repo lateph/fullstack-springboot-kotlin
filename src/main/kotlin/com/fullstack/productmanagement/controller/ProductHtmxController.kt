@@ -26,9 +26,15 @@ class ProductHtmxController(
      * HTMX endpoint - returns HTML fragment of all products
      */
     @GetMapping("/htmx/products")
-    fun getAllProducts(model: Model): String {
-        val products = productService.getAllProducts()
-        model.addAttribute("products", products)
+    fun getAllProducts(@RequestParam(defaultValue = "0") page: Int , model: Model): String {
+        val size = 10;
+        val products = productService.getAllProducts(page, size)
+        model.addAttribute("products", products.content)
+        model.addAttribute("page", page)
+        model.addAttribute("totalPages", products.totalPages)
+//        model.addAttribute("query", q ?: "")
+        model.addAttribute("prevUrl", "/htmx/products?page=${page - 1}")
+        model.addAttribute("nextUrl", "/htmx/products?page=${page + 1}")
         return "fragments/product-rows :: product-rows"
     }
 
@@ -36,13 +42,20 @@ class ProductHtmxController(
      * HTMX endpoint - returns HTML fragment of search results
      */
     @GetMapping("/htmx/products/search")
-    fun searchProducts(@RequestParam(required = false) q: String?, model: Model): String {
+    fun searchProducts(@RequestParam(required = false) q: String?, @RequestParam(defaultValue = "0") page: Int, model: Model): String {
+        val size = 10;
         val products = if (q.isNullOrBlank()) {
-            productService.getAllProducts()
+            productService.getAllProducts(page, size)
         } else {
-            productService.searchProducts(q)
+            productService.searchProducts(q, page, size)
         }
         model.addAttribute("products", products)
+        model.addAttribute("products", products.content)
+        model.addAttribute("page", page)
+        model.addAttribute("totalPages", products.totalPages)
+//        model.addAttribute("query", q ?: "")
+        model.addAttribute("prevUrl", "/htmx/products/search?page=${page - 1}&q=${q}")
+        model.addAttribute("nextUrl", "/htmx/products/search?page=${page + 1}&q=${q}")
         return "fragments/product-rows :: product-rows"
     }
 

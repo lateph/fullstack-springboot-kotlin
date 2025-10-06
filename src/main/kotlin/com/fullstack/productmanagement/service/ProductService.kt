@@ -1,5 +1,6 @@
 package com.fullstack.productmanagement.service
 
+import com.fullstack.productmanagement.dto.PagedResult
 import com.fullstack.productmanagement.dto.ProductRequest
 import com.fullstack.productmanagement.dto.ProductResponse
 import com.fullstack.productmanagement.model.Product
@@ -16,12 +17,19 @@ class ProductService(
     private val variantRepository: VariantRepository
 ) {
 
-    fun getAllProducts(): List<ProductResponse> {
-        val products = productRepository.findAll()
-        return products.map { product ->
+    fun getAllProducts(page: Int, size: Int): PagedResult<ProductResponse> {
+        val products = productRepository.findAll(page, size)
+        val responses = products.content.map { product ->
             val variants = variantRepository.findByProductId(product.id)
             ProductResponse.from(product, variants)
         }
+        return PagedResult(
+            content = responses,
+            page = page,
+            size = size,
+            totalCount = products.totalCount,
+            totalPages = products.totalPages
+        )
     }
 
     fun getProductById(id: Long): ProductResponse? {
@@ -133,11 +141,18 @@ class ProductService(
         return rowsAffected > 0
     }
 
-    fun searchProducts(query: String): List<ProductResponse> {
-        val products = productRepository.search(query)
-        return products.map { product ->
+    fun searchProducts(query: String, page: Int, size: Int): PagedResult<ProductResponse> {
+        val products = productRepository.search(query, page, size)
+        val responses = products.content.map { product ->
             val variants = variantRepository.findByProductId(product.id)
             ProductResponse.from(product, variants)
         }
+        return PagedResult(
+            content = responses,
+            page = page,
+            size = size,
+            totalCount = products.totalCount,
+            totalPages = products.totalPages
+        )
     }
 }

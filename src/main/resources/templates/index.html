@@ -11,7 +11,7 @@
 
 
     <!-- HTMX -->
-    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.min.js"></script>
 
     <style>
         body {
@@ -249,7 +249,7 @@
         <form hx-post="/htmx/products"
               hx-target="#product-table-body"
               hx-swap="beforeend"
-              hx-on::after-request="if(event.detail.successful) { document.getElementById('addProductModal').open = false; this.reset(); }">
+              hx-on:htmx:after-request="if(event.detail.successful) { document.getElementById('addProductModal').open = false; this.reset(); }">
 
             <h3>Product Information</h3>
 

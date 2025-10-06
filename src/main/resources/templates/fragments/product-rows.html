@@ -83,6 +83,31 @@
                 </wa-button-group>
             </td>
         </tr>
+
+        <!-- Pagination Row -->
+        <tr>
+            <td colspan="5" class="text-center">
+                <div class="pagination">
+                    <wa-button
+                            th:attr="hx-get=${prevUrl}"
+                            hx-target="#product-table-body"
+                            hx-swap="innerHTML"
+                            th:disabled="${page == 0}">
+                        Previous
+                    </wa-button>
+
+                    <span>Page <span th:text="${page + 1}"></span> of <span th:text="${totalPages}"></span></span>
+
+                    <wa-button
+                            th:attr="hx-get=${nextUrl}"
+                        hx-target="#product-table-body"
+                        hx-swap="innerHTML"
+                        th:disabled="${page + 1 >= totalPages}">
+                        Next
+                    </wa-button>
+                </div>
+            </td>
+        </tr>
     </th:block>
 </body>
 </html>

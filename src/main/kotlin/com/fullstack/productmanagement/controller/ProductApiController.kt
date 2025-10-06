@@ -1,5 +1,6 @@
 package com.fullstack.productmanagement.controller
 
+import com.fullstack.productmanagement.dto.PagedResult
 import com.fullstack.productmanagement.dto.ProductRequest
 import com.fullstack.productmanagement.dto.ProductResponse
 import com.fullstack.productmanagement.service.ProductService
@@ -14,8 +15,8 @@ class ProductApiController(
 ) {
 
     @GetMapping
-    fun getAllProducts(): ResponseEntity<List<ProductResponse>> {
-        val products = productService.getAllProducts()
+    fun getAllProducts(): ResponseEntity<PagedResult<ProductResponse>> {
+        val products = productService.getAllProducts(0, 10)
         return ResponseEntity.ok(products)
     }
 
@@ -59,8 +60,8 @@ class ProductApiController(
     }
 
     @GetMapping("/search")
-    fun searchProducts(@RequestParam q: String): ResponseEntity<List<ProductResponse>> {
-        val products = productService.searchProducts(q)
+    fun searchProducts(@RequestParam q: String): ResponseEntity<PagedResult<ProductResponse>> {
+        val products = productService.searchProducts(q, 0, 10)
         return ResponseEntity.ok(products)
     }
 }

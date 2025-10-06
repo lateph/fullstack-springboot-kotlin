@@ -4,7 +4,7 @@
     <!-- Edit product form fragment -->
     <th:block th:fragment="edit-form">
         <form th:attr="hx-put='/htmx/products/' + ${product.id}"
-              hx-on::after-request="if(event.detail.successful) { document.getElementById('editProductModal').open = false; htmx.trigger('body', 'refresh'); }">
+              hx-on:htmx:after-request="if(event.detail.successful) { document.getElementById('editProductModal').open = false; htmx.trigger('body', 'refresh'); }">
 
             <div style="max-height: 70vh; overflow-y: auto;">
                 <h3>Product Information</h3>

@@ -1,5 +1,6 @@
 package com.fullstack.productmanagement.repository
 
+import com.fullstack.productmanagement.dto.PagedResult
 import com.fullstack.productmanagement.model.Product
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Repository
@@ -31,8 +32,16 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
             .update()
     }
 
-    fun findAll(): List<Product> {
-        return jdbcClient.sql("SELECT * FROM products ORDER BY created_at DESC")
+    fun findAll(page: Int, size: Int): PagedResult<Product> {
+        val offset = page * size
+
+        val totalCount: Long = jdbcClient.sql("SELECT COUNT(*) FROM products")
+            .query { rs, _ -> rs.getLong(1) }
+            .single()
+
+        val products = jdbcClient.sql("SELECT * FROM products ORDER BY created_at DESC LIMIT :size OFFSET :offset")
+            .param("size", size)
+            .param("offset", offset)
             .query { rs, _ ->
                 Product(
                     id = rs.getLong("id"),
@@ -45,6 +54,16 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
                 )
             }
             .list()
+
+        val totalPages = if (totalCount == 0L) 1 else ((totalCount + size - 1) / size).toInt()
+
+        return PagedResult(
+            content = products,
+            page = page,
+            size = size,
+            totalCount = totalCount,
+            totalPages = totalPages
+        )
     }
 
     fun findById(id: Long): Product? {
@@ -65,9 +84,16 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
             .orElse(null)
     }
 
-    fun search(query: String): List<Product> {
+    fun search(query: String, page: Int, size: Int): PagedResult<Product> {
         val searchPattern = "%$query%"
-        return jdbcClient.sql(
+        val offset = page * size
+
+        val totalCount: Long = jdbcClient.sql("SELECT COUNT(*) FROM products WHERE LOWER(title) LIKE LOWER(:query) OR LOWER(vendor) LIKE LOWER(:query) OR LOWER(product_type) LIKE LOWER(:query) OR LOWER(handle) LIKE LOWER(:query)".trimMargin().trim())
+            .param("query", searchPattern)
+            .query { rs, _ -> rs.getLong(1) }
+            .single()
+
+        val products = jdbcClient.sql(
             """
             SELECT * FROM products
             WHERE LOWER(title) LIKE LOWER(:query)
@@ -75,9 +101,12 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
                OR LOWER(product_type) LIKE LOWER(:query)
                OR LOWER(handle) LIKE LOWER(:query)
             ORDER BY created_at DESC
+            LIMIT :size OFFSET :offset
             """.trimIndent()
         )
             .param("query", searchPattern)
+            .param("size", size)
+            .param("offset", offset)
             .query { rs, _ ->
                 Product(
                     id = rs.getLong("id"),
@@ -90,6 +119,16 @@ class ProductRepository(private val jdbcClient: JdbcClient) {
                 )
             }
             .list()
+
+        val totalPages = if (totalCount == 0L) 1 else ((totalCount + size - 1) / size).toInt()
+
+        return PagedResult(
+            content = products,
+            page = page,
+            size = size,
+            totalCount = totalCount,
+            totalPages = totalPages
+        )
     }
 
     fun deleteById(id: Long): Int {
